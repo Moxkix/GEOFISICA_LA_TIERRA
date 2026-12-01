@@ -38,7 +38,7 @@ H.tab({
       'En el esquema de Bullen el manto superior no va «de 200 a 400 km», sino del Moho a unos 410 km. Hoy se distinguen el <b>manto superior</b> (hasta 410 km), la <b>zona de transición</b> (410-660 km) y el <b>manto inferior</b> (660-2891 km).',
       'El manto es de <b>peridotita</b>: el gabro no forma parte del manto, es una roca de la corteza oceánica.',
       'El núcleo no tiene «un 20 % de silicio y azufre»: es hierro con un 5 % de níquel y en torno a un 10 % en masa de elementos ligeros (oxígeno, silicio, azufre, carbono, hidrógeno), deducido porque es un 10 % menos denso que el hierro puro a esa presión.',
-      'Oldham (1906) detectó el núcleo, pero su carácter líquido no se demostró hasta 1926 (Jeffreys), al comprobar que las ondas S no lo atraviesan.',
+      'Oldham (1906) detectó el núcleo, pero su carácter líquido no se demostró hasta 1926: Jeffreys comprobó con las mareas terrestres que la Tierra en conjunto es menos rígida que el manto, de modo que el núcleo debía ser fluido. La ausencia de ondas S que lo atraviesen lo confirma.',
     ]));
 
     /* ---------- sonda ---------- */
@@ -232,7 +232,7 @@ H.tab({
     upd(); tt.draw(ttOpts()); arr();
     H.onAnswer = H.onAnswer || null;
     el.append(H.selfCheck([
-      { q: '¿Cómo se sabe que el núcleo externo es líquido?', opts: ['Porque las ondas S no lo atraviesan y hay una zona de sombra de las S', 'Porque se ha perforado hasta el núcleo y se han sacado muestras de hierro', 'Porque las ondas P viajan más deprisa en él que en el manto inferior', 'Porque la temperatura del núcleo supera los 5000 °C en todos sus puntos'], a: 0, ex: ' Las ondas S son de cizalla y un líquido no tiene rigidez. Más allá de unos 100° del epicentro no llega ninguna S directa (Jeffreys, 1926).' },
+      { q: '¿Cómo se sabe que el núcleo externo es líquido?', opts: ['Porque las ondas S no lo atraviesan y hay una zona de sombra de las S', 'Porque se ha perforado hasta el núcleo y se han sacado muestras de hierro', 'Porque las ondas P viajan más deprisa en él que en el manto inferior', 'Porque la temperatura del núcleo supera los 5000 °C en todos sus puntos'], a: 0, ex: ' Las ondas S son de cizalla y un líquido no tiene rigidez. Más allá de unos 100° del epicentro no llega ninguna S directa.' },
       { q: '¿A qué profundidad está la discontinuidad de Gutenberg, entre el manto y el núcleo?', opts: ['A unos 2890 km', 'A unos 660 km', 'A unos 5150 km', 'A unos 35 km bajo los continentes'], a: 0, ex: ' 2891 km en el PREM. A 660 km está la base de la zona de transición del manto; a 5150 km, el límite del núcleo interno (Lehmann).' },
       { q: '¿Qué les ocurre a las ondas P al pasar del manto al núcleo externo?', opts: ['Se frenan bruscamente (de 13,7 a 8,1 km/s) y se desvían', 'Se aceleran y siguen en línea recta hasta el otro lado', 'Desaparecen por completo, igual que las ondas S', 'Mantienen la velocidad porque el hierro es más denso'], a: 0, ex: ' La caída de velocidad las refracta hacia dentro: por eso hay una zona de sombra de las P entre unos 100° y 145° del epicentro.' },
       { q: '¿Por qué descubrió Inge Lehmann el núcleo interno?', opts: ['Registró ondas P débiles dentro de la zona de sombra', 'Midió la temperatura de las lavas más profundas', 'Comprobó que las ondas S cruzaban todo el núcleo', 'Calculó la masa de la Tierra a partir de la gravedad'], a: 0, ex: ' Unas llegadas P débiles en la zona de sombra solo se explicaban con un núcleo interno más rápido que las refractara (las que hoy llamamos PKIKP).' },

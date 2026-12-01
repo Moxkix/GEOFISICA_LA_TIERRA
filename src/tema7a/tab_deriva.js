@@ -8,7 +8,7 @@ H.tab({
     const pg = T7.paleo();
     if (!pg) { el.append(H.info('Faltan los datos de las reconstrucciones (paleo.json).')); return; }
     el.append(H.fix('la deriva continental', [
-      'Los mapas de la fig. 7.2 no son de Wegener: proceden de Dietz y Holden (1970). Wegener dibujó Pangea; la división en <b>Laurasia</b> y <b>Gondwana</b> se debe a du Toit (1937).',
+      'Los mapas de la fig. 7.2 no son de Wegener: son reconstrucciones de los años setenta, basadas en Dietz y Holden (1970). Wegener dibujó Pangea; la división en <b>Laurasia</b> y <b>Gondwana</b> se debe a du Toit (1937).',
       'Las fechas de la fig. 7.2 son las de 1970. Hace 225 Ma no es el Pérmico, sino el Triásico superior: hoy el Pérmico acaba hace <b>252 Ma</b>, el Triásico hace <b>201</b>, el Jurásico hace <b>143</b> y el Cretácico hace <b>66</b> (ICS, 2026).',
       'El «efecto de proa» de Wegener (los continentes surcando el fondo oceánico como barcos) era físicamente imposible y fue la causa del rechazo de su teoría. Hoy se sabe que los continentes no se abren paso entre el fondo oceánico: viajan con él, dentro de placas de litosfera.',
     ]));

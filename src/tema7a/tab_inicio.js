@@ -1,6 +1,6 @@
 /* ===================== INICIO · TEMA 7a ===================== */
 H.CORRECCIONES = [
-  ['Historia (1.1)', 'Oldham descubrió en 1906 «un núcleo de naturaleza fluida»', 'Oldham (1906) detectó el núcleo; que es líquido lo demostró Jeffreys en 1926, al ver que las ondas S no lo atraviesan', 'interior'],
+  ['Historia (1.1)', 'Oldham descubrió en 1906 «un núcleo de naturaleza fluida»', 'Oldham (1906) detectó el núcleo; que es líquido lo demostró Jeffreys en 1926 con las mareas terrestres (la Tierra en conjunto es menos rígida que el manto); la ausencia de ondas S que lo crucen lo confirma', 'interior'],
   ['Discontinuidad de Lehmann (1.1)', 'Está «a algo más de 5.000 km» y es «en realidad una zona de transición»', 'Es un límite neto a 5150 km entre el núcleo externo líquido y el interno sólido', 'interior'],
   ['Corteza continental (1.1.1)', 'Espesor «de los 20 a los 50 km, e incluso hasta los 60 km»', 'Espesor más frecuente, unos 38 km; más de 70 km bajo el Tíbet y los Andes (CRUST1.0)', 'litosfera'],
   ['Base del manto (1.1.2)', 'Las ondas P viajan a «14 km/seg»', '13,7 km/s (PREM)', 'interior'],
@@ -9,7 +9,7 @@ H.CORRECCIONES = [
   ['Núcleo (1.1.3)', 'Tres subzonas: núcleo externo, «zona de transición» y núcleo interno', 'Dos partes: el núcleo externo, líquido, y el interno, sólido', 'interior'],
   ['Composición del núcleo (1.1.3)', '«Hierro y níquel (80%) y ... silicio y azufre en un 20%»', 'Hierro con un 5 % de níquel y en torno a un 10 % en masa de elementos ligeros (oxígeno, silicio, azufre, carbono, hidrógeno)', 'interior'],
   ['Astenosfera (1.1.3)', 'Sus rocas están «prácticamente en estado de fusión»', 'Es sólida y dúctil: fluye muy despacio y tiene, como mucho, un 1-5 % de fundido', 'litosfera'],
-  ['Fig. 7.2', 'Mapas «según la teoría de Wegener», con Laurasia y Gondwana; Pérmico, hace 225 Ma; Triásico, 200; Jurásico, 135; Cretácico, 65', 'Son mapas de Dietz y Holden (1970); la división en Laurasia y Gondwana es de du Toit (1937). Hoy el Pérmico acaba hace 252 Ma, el Triásico hace 201, el Jurásico hace 143 y el Cretácico hace 66 (ICS, 2026)', 'deriva'],
+  ['Fig. 7.2', 'Mapas «según la teoría de Wegener», con Laurasia y Gondwana; Pérmico, hace 225 Ma; Triásico, 200; Jurásico, 135; Cretácico, 65', 'Son reconstrucciones de los años setenta, basadas en Dietz y Holden (1970); la división en Laurasia y Gondwana es de du Toit (1937). Hoy el Pérmico acaba hace 252 Ma, el Triásico hace 201, el Jurásico hace 143 y el Cretácico hace 66 (ICS, 2026)', 'deriva'],
   ['Tectónica de placas (1.2.2)', 'La elaboró «el norteamericano Hoss»', 'Harry Hess (1962), con Vine y Matthews (1963), Wilson (1965), McKenzie y Parker (1967), Morgan y Le Pichon (1968)', 'fondo'],
   ['Dorsales (1.2.2)', '«Dos alineaciones montañosas paralelas que enmarcan un valle axial»', 'Solo las dorsales lentas (Atlántica) tienen valle; las rápidas (Pacífico oriental) tienen un abombamiento en el eje', 'fondo'],
   ['Velocidad de expansión (1.2.2)', 'La corteza oceánica se desplaza «entre 5 y 15 cm al año»', 'Separación total de menos de 2 cm/año (dorsales ultralentas) a unos 15 cm/año (Pacífico oriental); el Atlántico, 2-4 cm/año', 'fondo'],

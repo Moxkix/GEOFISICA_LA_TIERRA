@@ -72,7 +72,7 @@ PR = [
     ('Rift de África oriental, 1° S', 'rift', (-1, 28.5), (-1, 42), 'Oeste', 'Este', 50,
      'El continente se estira y se rompe en fosas limitadas por fallas normales: la rama occidental, con los lagos Eduardo y Kivu y el volcán Nyiragongo, y la oriental o de Kenia, junto al monte Kenia. Entre ambas, la meseta del lago Victoria. Los terremotos son superficiales.'),
     ('Andes, 21° S', 'suboc', (-21, -78), (-21, -58), 'Oeste', 'Este', 700,
-     'La placa de Nazca se hunde bajo Sudamérica: fosa de Atacama, de unos 7000 m en este corte, y los Andes con el Altiplano a casi 4000 m y los volcanes a unos 250-300 km de la fosa. Los terremotos dibujan el plano de Wadati-Benioff, que baja hacia el este hasta más de 600 km.'),
+     'La placa de Nazca se hunde bajo Sudamérica: fosa de Atacama, de unos 7000 m en este corte, y los Andes con el Altiplano a casi 4000 m y los volcanes a unos 250-300 km de la fosa. Los terremotos dibujan el plano de Wadati-Benioff, que baja hacia el este hasta más de 500 km.'),
     ('Fosa de Tonga, 20° S', 'suboo', (-20, -168), (-20, 178), 'Este', 'Oeste', 700,
      'La placa Pacífica se hunde bajo la de Tonga: fosa de unos 9000 m en este corte (casi 11 000 m en su punto más hondo, que la media de 5 minutos suaviza), arco de islas volcánicas y, detrás, la cuenca de Lau, que se abre. Es el plano de Wadati-Benioff más activo del mundo: hay terremotos hasta unos 700 km de profundidad.'),
     ('Himalaya y Tíbet, 86-88° E', 'col', (24, 86), (38, 88), 'Sur', 'Norte', 200,
