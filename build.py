@@ -128,6 +128,24 @@ TEMAS = {
                'tab_inicio.js', 'tab_mosaico.js', 'tab_intertropicales.js', 'tab_subtropicales.js', 'tab_oceanico.js', 'tab_polares.js',
                'tab_vegetacion.js', 'tab_identifica.js', 'tab_cuestionario.js'],
     ),
+    'tema7a': dict(
+        title='Tema 7a · Estructura y dinámica terrestres',
+        desc='Interactivos del Tema 7 de Geografía General I (Geografía Física, UNED), primera parte: el interior de la Tierra, la litosfera y la isostasia, la deriva continental, la expansión del fondo oceánico y la tectónica de placas.',
+        header='Tema 7a · La estructura y dinámica terrestres',
+        data=[('LAND', 'data/land2.json'), ('MUN', 'data/mun.json'), ('INTERIOR', 'data/tema7a/interior.json'), ('CORTEZA', 'data/tema7a/corteza.json'),
+              ('PLACAS', 'data/tema7a/placas.json'), ('PALEO', 'data/tema7a/paleo.json'), ('SISMOS', 'data/tema7a/sismos.json'), ('VOLCANES', 'data/tema7a/volcanes.json'),
+              ('EDAD', 'data/tema7a/edad.json'), ('RELIEVE7', 'data/tema7a/relieve.json'), ('IGN7', 'data/tema7a/ign.json')],
+        files=['_config.js', 'common7.js', 'tab_inicio.js', 'tab_interior.js', 'tab_litosfera.js', 'tab_deriva.js', 'tab_fondo.js', 'tab_placas.js',
+               'tab_bordes.js', 'tab_cuestionario.js'],
+    ),
+    'tema7b': dict(
+        title='Tema 7b · Rocas, tiempo geológico y deformaciones',
+        desc='Interactivos del Tema 7 de Geografía General I (Geografía Física, UNED), segunda parte: las rocas eruptivas, sedimentarias y metamórficas y su ciclo, el tiempo geológico, los pliegues y las fallas.',
+        header='Tema 7b · Los componentes litológicos y tectónicos del relieve',
+        data=[('LAND', 'data/land2.json'), ('MUN', 'data/mun.json'), ('ROCAS', 'data/tema7b/rocas.json'), ('ESTRUCT', 'data/tema7b/estructuras.json')],
+        files=['_config.js', '../tema7a/common7.js', 'common7b.js', 'tab_inicio.js', 'tab_igneas.js', 'tab_sedimentarias.js', 'tab_metamorficas.js', 'tab_tiempo.js',
+               'tab_pliegues.js', 'tab_fallas.js', 'tab_identifica.js', 'tab_cuestionario.js'],
+    ),
 }
 
 for key, t in TEMAS.items():
