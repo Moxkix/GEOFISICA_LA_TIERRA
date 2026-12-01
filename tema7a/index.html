@@ -1559,11 +1559,11 @@ H.tab({
 
     /* ---------- comprobación con datos ---------- */
     const c5 = H.h('div', { class: 'card' });
-    c5.append(H.h('h3', {}, '¿Se cumple con los datos reales?'), H.h('p', { class: 'sub' }, 'Cada punto es una celda continental de CRUST1.0: su altitud media y la profundidad de su Moho. La línea es lo que predice el modelo de Airy. La nube sigue la tendencia, aunque no exactamente: la densidad de la corteza y del manto no es igual en todas partes.'),
+    c5.append(H.h('h3', {}, '¿Se cumple con los datos reales?'), H.h('p', { class: 'sub' }, 'Cada punto es una celda continental de CRUST1.0 (sin la Antártida ni Groenlandia, cuyo hielo falsearía la altitud): su altitud media y la profundidad de su Moho. La línea es lo que predice el modelo de Airy. La nube sigue la tendencia, aunque no exactamente: la densidad de la corteza y del manto no es igual en todas partes.'),
       H.h('div', { class: 'viz' }, cvS));
     el.append(c5);
     const sc = H.chart(cvS, 0.5);
-    const cells = []; { const oc = C.oc; for (let i = 0; i < gT.data.length; i++) if (oc[i] < 0.5 && gE.data[i] > -0.2) cells.push([gE.data[i], gM.data[i], i]); }
+    const cells = []; { const oc = C.oc; for (let i = 0; i < gT.data.length; i++) { const la = 89.5 - Math.floor(i / 360), lo = -179.5 + (i % 360); const ice = la < -60 || (la > 59 && lo > -75 && lo < -10); if (oc[i] < 0.5 && gE.data[i] > -0.2 && !ice) cells.push([gE.data[i], gM.data[i], i]); } }
     const near0 = cells.filter((c) => Math.abs(c[0]) < 0.3).map((c) => c[1]).sort((a, b) => a - b); const M0 = near0[Math.floor(near0.length / 2)] || T0;
     const drawS = () => {
       const k = gT.cell(H.place.lat, H.place.lon);

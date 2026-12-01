@@ -138,6 +138,14 @@ TEMAS = {
         files=['_config.js', 'common7.js', 'tab_inicio.js', 'tab_interior.js', 'tab_litosfera.js', 'tab_deriva.js', 'tab_fondo.js', 'tab_placas.js',
                'tab_bordes.js', 'tab_cuestionario.js'],
     ),
+    'tema7b': dict(
+        title='Tema 7b · Rocas, tiempo geológico y deformaciones',
+        desc='Interactivos del Tema 7 de Geografía General I (Geografía Física, UNED), segunda parte: las rocas eruptivas, sedimentarias y metamórficas y su ciclo, el tiempo geológico, los pliegues y las fallas.',
+        header='Tema 7b · Los componentes litológicos y tectónicos del relieve',
+        data=[('LAND', 'data/land2.json'), ('MUN', 'data/mun.json'), ('ROCAS', 'data/tema7b/rocas.json'), ('ESTRUCT', 'data/tema7b/estructuras.json')],
+        files=['_config.js', '../tema7a/common7.js', 'common7b.js', 'tab_inicio.js', 'tab_igneas.js', 'tab_sedimentarias.js', 'tab_metamorficas.js', 'tab_tiempo.js',
+               'tab_pliegues.js', 'tab_fallas.js', 'tab_identifica.js', 'tab_cuestionario.js'],
+    ),
 }
 
 for key, t in TEMAS.items():
