@@ -23,7 +23,7 @@ H.tab({
       H.h('option', { value: -1 }, 'Velocidades absolutas (marco NNR)'), H.h('option', { value: iEU }, 'Respecto a Eurasia fija'), H.h('option', { value: iAF }, 'Respecto a África fija'), H.h('option', { value: iNA }, 'Respecto a Norteamérica fija'), H.h('option', { value: iPA }, 'Respecto al Pacífico fijo'));
     ref.onchange = () => { S.ref = +ref.value; map.redraw(); if (S.sel) query(...S.sel); };
     const lay = H.h('div', { class: 'row', style: { gap: '4px 14px', justifyContent: 'flex-start' } });
-    const L = [['plates', 'Placas'], ['bounds', 'Límites'], ['quakes', 'Terremotos M ≥ 5'], ['volc', 'Volcanes activos'], ['vel', 'Velocidades']];
+    const L = [['plates', 'Placas'], ['bounds', 'Límites'], ['quakes', 'Terremotos M ≥ 5,5'], ['volc', 'Volcanes activos'], ['vel', 'Velocidades']];
     for (const [k, l] of L) {
       const dis = (k === 'quakes' && !T7.D.SISMOS) || (k === 'volc' && !T7.D.VOLCANES);
       const c = H.h('input', { type: 'checkbox', disabled: dis }); c.checked = S[k] && !dis; c.onchange = () => { S[k] = c.checked; map.invalidate(); };
@@ -31,12 +31,14 @@ H.tab({
     }
     const leg = H.h('div', { class: 'legend' });
     for (const [k, [n, c]] of Object.entries(T7.CLS)) leg.append(H.html(`<span><i style="background:${c};height:4px"></i>${n}</span>`));
-    const qleg = H.html('<div class="legend"><span><i style="background:#f2c14e;width:9px;height:9px;border-radius:50%"></i>Sismo superficial (&lt; 70 km)</span><span><i style="background:#e0703a;width:9px;height:9px;border-radius:50%"></i>Intermedio (70-300 km)</span><span><i style="background:#7b2d8b;width:9px;height:9px;border-radius:50%"></i>Profundo (&gt; 300 km)</span><span><i style="background:#c2402e;width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:9px solid #c2402e;border-radius:0"></i>Volcán activo en el Holoceno</span></div>');
+    const tri = (c) => `<i style="background:transparent;width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:9px solid ${c};border-radius:0"></i>`;
+    const vpct = (k) => { const V = T7.D.VOLCANES; return V ? ' (' + H.f(100 * [...V.ts].filter((x) => x === k).length / V.ts.length, 0) + ' %)' : ''; };
+    const qleg = H.html(`<div class="legend"><span><i style="background:#f2c14e;width:9px;height:9px;border-radius:50%"></i>Sismo superficial (&lt; 70 km)</span><span><i style="background:#e0703a;width:9px;height:9px;border-radius:50%"></i>Intermedio (70-300 km)</span><span><i style="background:#7b2d8b;width:9px;height:9px;border-radius:50%"></i>Profundo (&gt; 300 km)</span></div><div class="legend"><span>${tri('#c2402e')}Volcán de subducción${vpct('s')}</span><span>${tri('#1f6f8b')}De rift o dorsal${vpct('r')}</span><span>${tri('#2d7a4c')}De intraplaca: puntos calientes${vpct('i')}</span></div>`);
     const ro = H.h('div', { class: 'readouts', style: { marginTop: '10px' } });
     const r1 = H.ro('Placa', 'hl wide'), r2 = H.ro('Velocidad'), r3 = H.ro('Hacia'), r4 = H.ro('Límite más cercano', 'wide'), r5 = H.ro('Movimiento en ese límite', 'wide');
     ro.append(r1, r2, r3, r4, r5);
     card.append(H.h('h3', {}, 'El mapa de las placas'), H.h('div', { class: 'row', style: { justifyContent: 'space-between', gap: '8px' } }, ctr, ref), H.h('div', { style: { margin: '8px 0' } }, lay),
-      H.h('div', { class: 'viz framed' }, cv), leg, qleg, H.h('p', { class: 'hint' }, 'Pulsa en el mapa para consultar un punto. Las flechas muestran hacia dónde y a qué velocidad se mueve cada placa (la flecha de la leyenda equivale a 5 cm/año).'), ro);
+      H.h('div', { class: 'viz framed' }, cv), leg, qleg, H.h('p', { class: 'hint' }, 'Terremotos de magnitud 5,5 o más de 1973 a 2025 (USGS) y volcanes activos en el Holoceno, los últimos 11 700 años (Global Volcanism Program), según su contexto tectónico. Pulsa en el mapa para consultar un punto. Las flechas muestran hacia dónde y a qué velocidad se mueve cada placa (la flecha de la leyenda equivale a 5 cm/año).'), ro);
     el.append(card);
 
     /* colores de las placas: tonos suaves distintos para las vecinas */
@@ -44,13 +46,14 @@ H.tab({
     const pcol = (k) => PAL[(k * 7) % PAL.length];
     const SI = T7.D.SISMOS, VO = T7.D.VOLCANES;
     const qcol = (z) => (z < 70 ? '#f2c14e' : z < 300 ? '#e0703a' : '#7b2d8b');
+    const VCOL = { s: '#c2402e', r: '#1f6f8b', i: '#2d7a4c' };
     const map = T7.map(cv, { bbox: [20, 380, -75, 80], coast: true, grid: 30, gridLabels: false, rasterW: 900,
       key: () => (S.plates ? 'p' : 'n'),
       color: (lat, lon) => { if (!S.plates) return H.land(lat, lon) > 0.5 ? T7.LAND : T7.SEA; const k = pl.at(lat, lon); const c = pcol(k); return H.land(lat, lon) > 0.5 ? H.mix(c, [150, 130, 100], 0.25) : c; },
       after: (ctx, P, w, h) => {
         if (S.quakes && SI) { const n = SI.lat.length; for (let i = 0; i < n; i++) { const m = SI.mag[i]; if (m < 5.5 && i % 2) continue; ctx.fillStyle = qcol(SI.dep[i]); ctx.globalAlpha = 0.6; const r = Math.max(0.8, (m - 4.6) * 1.2); ctx.fillRect(P.X(SI.lon[i]) - r / 2, P.Y(SI.lat[i]) - r / 2, r, r); } ctx.globalAlpha = 1; }
         if (S.bounds) T7.drawBoundaries(ctx, P, { width: 1.6 });
-        if (S.volc && VO) { ctx.fillStyle = '#c2402e'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 0.6; for (let i = 0; i < VO.lat.length; i++) { const x = P.X(VO.lon[i]), y = P.Y(VO.lat[i]); ctx.beginPath(); ctx.moveTo(x, y - 3.6); ctx.lineTo(x + 3, y + 2.2); ctx.lineTo(x - 3, y + 2.2); ctx.closePath(); ctx.fill(); ctx.stroke(); } }
+        if (S.volc && VO) { ctx.strokeStyle = '#fff'; ctx.lineWidth = 0.6; for (let i = 0; i < VO.lat.length; i++) { ctx.fillStyle = VCOL[VO.ts[i]] || '#8a96a3'; const x = P.X(VO.lon[i]), y = P.Y(VO.lat[i]); ctx.beginPath(); ctx.moveTo(x, y - 3.6); ctx.lineTo(x + 3, y + 2.2); ctx.lineTo(x - 3, y + 2.2); ctx.closePath(); ctx.fill(); ctx.stroke(); } }
         if (S.vel) {
           const sc = Math.max(1.5, w / 300); // px por cm/año
           for (let lat = -60; lat <= 70; lat += 15) for (let lon = P.bbox[0] + 10; lon < P.bbox[1]; lon += 15) {

@@ -50,7 +50,7 @@ H.tab({
     /* ---------- curva hipsométrica ---------- */
     const c2 = H.h('div', { class: 'card' });
     const cvH = H.h('canvas'), cvB = H.h('canvas');
-    const hyp = C.hyp; const NB = hyp.f.length; const elev = (i) => hyp.e0 + (i + 0.5) * hyp.de;
+    const hyp = (T7.D.RELIEVE7 && T7.D.RELIEVE7.hyp) || C.hyp; const NB = hyp.f.length; const elev = (i) => hyp.e0 + (i + 0.5) * hyp.de;
     const above = []; { let s = 0; for (let i = NB - 1; i >= 0; i--) { s += hyp.f[i]; above[i] = s; } }
     let eSel = 0;
     const hsl = H.slider('Altitud o profundidad', -10000, 8000, 100, 0, (v) => (v < 0 ? H.f(-v) + ' m de profundidad' : H.f(v) + ' m de altitud'), (v) => { eSel = v; drawH(); });

@@ -88,7 +88,7 @@ H.tab({
         chP.draw({ xMin, xMax, yMin: 0, yMax: Math.max(20, Math.ceil(Math.max(...ag.filter((v) => v === v)) / 20) * 20), pad: { l: 46 }, xLabel: 'Distancia al eje de la dorsal (km)', yLabel: 'Edad (Ma)',
           xTicks: Array.from({ length: 9 }, (_, i) => xMin + (xMax - xMin) * i / 8).map((v) => ({ v, label: H.f(Math.round(v / 100) * 100) })), yTicks: [0, 20, 40, 60, 80, 100, 120, 140, 160, 180].map((v) => ({ v })),
           vlines: [{ x: 0, color: '#c2402e', label: 'dorsal', dash: [] }], series: [{ pts, color: '#1f4e8b' }] });
-        H.$('#f-rate', c2).innerHTML = `Pendiente de la gráfica: el fondo se aleja de la dorsal a unos <b>${H.f(p.vL, 1)} cm/año</b> hacia un lado y <b>${H.f(p.vR, 1)} cm/año</b> hacia el otro (ajuste de los primeros 20 Ma). ${p.note || ''}`;
+        H.$('#f-rate', c2).innerHTML = `Pendiente de la gráfica: el fondo se aleja de la dorsal a unos <b>${H.f(p.vL, 1)} cm/año</b> hacia un lado y <b>${H.f(p.vR, 1)} cm/año</b> hacia el otro (ajuste de los primeros 10 Ma desde el eje). ${p.note || ''}`;
       };
       drawP();
 
@@ -116,7 +116,7 @@ H.tab({
           d2.v.innerHTML = `${H.f(Math.min(110, 11 * Math.sqrt(Math.max(aSel, 0.1))), 0)} <small>km</small>`;
         };
         drawD();
-        c3.append(H.h('p', { class: 'small' }, 'Las líneas finas encierran la mitad central de las celdas. El espesor de la litosfera se estima como 11 × √edad (km), hasta unos 100 km en el fondo más antiguo, donde deja de crecer.'));
+        c3.append(H.h('p', { class: 'small' }, 'Las líneas finas encierran la mitad central de las celdas (profundidad de ETOPO1 cada 5\'). A partir de unos 80-100 Ma la curva deja de bajar e incluso sube: la litosfera ya no se enfría mucho más, y el fondo más antiguo, en el Pacífico occidental, está salpicado de mesetas y montes submarinos volcánicos. El espesor de la litosfera se estima como 11 × √edad (km), hasta unos 100 km en el fondo más antiguo, donde deja de crecer.'));
       }
     }
 

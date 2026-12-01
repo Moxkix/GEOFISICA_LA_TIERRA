@@ -85,22 +85,23 @@ H.tab({
       const P = R.prof; let pi = 0, exag = 20;
       const cvP = H.h('canvas'), cvL = H.h('canvas');
       const sg = H.seg(P.map((p, i) => [i, p.n]), 0, (v) => { pi = v; drawAll(); });
-      const ex = H.slider('Exageración vertical del relieve', 1, 50, 1, exag, (v) => '× ' + v, (v) => { exag = v; prof.redraw(); });
+      const ex = H.slider('Exageración vertical del relieve', 1, 250, 1, exag, (v) => '× ' + v, (v) => { exag = v; prof.redraw(); });
+      const fitEx = () => { const p = P[pi], w = prof.w || 600, h = prof.h || 520, L = p.d[p.d.length - 1], topoH = h * 0.32; const zT = Math.max(...p.z, 0), zB = Math.min(...p.z, 0); return Math.max(1, Math.min(250, Math.floor((topoH - 14) / Math.max(1, zT - zB) * L * 1000 / (w - 44)))); };
       const txt = H.h('div', { class: 'info' });
-      c1.append(H.h('p', { class: 'sub' }, 'Relieve de ETOPO1 cada 5 minutos de arco (unos 9 km) y terremotos de magnitud 5 o más (USGS, desde 1973) situados a menos de 150 km de la línea del corte. Los triángulos son volcanes activos en el Holoceno.'),
+      c1.append(H.h('p', { class: 'sub' }, 'Relieve de ETOPO1 cada 5 minutos de arco (unos 9 km), terremotos de magnitud 5 o más (USGS, 1973-2025) a menos de 150 km de la línea del corte, y volcanes activos en el Holoceno a menos de 75 km (triángulos). Las marcas de color de arriba son los límites de placa de PB2002 que cruza el corte.'),
         sg, H.h('div', { class: 'grid2', style: { marginTop: '10px' } }, H.h('div', {}, H.h('div', { class: 'viz framed' }, cvP), ex), H.h('div', {}, H.h('div', { class: 'viz framed' }, cvL), H.h('div', { class: 'viz framed', style: { marginTop: '8px' } }, cvK))), txt);
       const prof = H.autoCanvas(cvP, (w) => Math.min(520, w * 0.9), (ctx, w, h) => {
         const p = P[pi]; ctx.clearRect(0, 0, w, h);
-        const L = p.d[p.d.length - 1], zMax = p.zmax || 700, top = 34, topoH = h * 0.32, X = (d) => 34 + d / L * (w - 44);
-        const eMin = Math.min(...p.z), eMax = Math.max(...p.z); const ref = topoH * 0.62 + top; const ky = Math.min(exag * (w - 44) / L / 1000, (topoH - 6) / Math.max(1, eMax - eMin) * 1.4);
+        const L = p.d[p.d.length - 1], zMax = p.zmax || 700, top = 46, topoH = h * 0.32, X = (d) => 34 + d / L * (w - 44);
+        const eMin = Math.min(...p.z), eMax = Math.max(...p.z), zT = Math.max(eMax, 0), zB = Math.min(eMin, 0); const ky = Math.min(exag * (w - 44) / L / 1000, (topoH - 14) / Math.max(1, zT - zB)); const ref = top + 8 + zT * ky; const exEff = ky * L * 1000 / (w - 44);
         const Yt = (z) => ref - z * ky; const yQ0 = top + topoH + 14, Yq = (dep) => yQ0 + dep / zMax * (h - yQ0 - 18);
-        ctx.fillStyle = '#e8f1f6'; ctx.fillRect(34, top, w - 44, topoH);
+        ctx.fillStyle = '#eef4f8'; ctx.fillRect(34, top, w - 44, topoH); ctx.fillStyle = '#bcd8ea'; ctx.fillRect(34, Yt(0), w - 44, top + topoH - Yt(0));
         ctx.beginPath(); ctx.moveTo(X(0), Yt(0)); p.d.forEach((d, i) => ctx.lineTo(X(d), Yt(Math.max(p.z[i], 0)))); ctx.lineTo(X(L), Yt(0)); ctx.closePath(); ctx.fillStyle = '#c9b48a'; ctx.fill();
         ctx.beginPath(); p.d.forEach((d, i) => (i ? ctx.lineTo(X(d), Yt(p.z[i])) : ctx.moveTo(X(d), Yt(p.z[i])))); ctx.lineTo(X(L), top + topoH); ctx.lineTo(X(0), top + topoH); ctx.closePath();
         ctx.save(); ctx.clip(); ctx.fillStyle = '#7d6a55'; ctx.fillRect(0, 0, w, h); ctx.restore();
         ctx.strokeStyle = '#1f6f8b'; ctx.setLineDash([4, 3]); ctx.beginPath(); ctx.moveTo(34, Yt(0)); ctx.lineTo(w - 10, Yt(0)); ctx.stroke(); ctx.setLineDash([]);
         for (const [d] of p.v || []) { const x = X(d), y = Yt(p.z[Math.min(p.z.length - 1, Math.round(d / L * (p.z.length - 1)))]) - 2; ctx.fillStyle = '#c2402e'; ctx.beginPath(); ctx.moveTo(x, y - 9); ctx.lineTo(x + 5, y); ctx.lineTo(x - 5, y); ctx.closePath(); ctx.fill(); }
-        for (const [d, c] of p.b || []) { const x = X(d); ctx.strokeStyle = T7.CLS[c] ? T7.CLS[c][1] : '#1c2836'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, top - 6); ctx.lineTo(x, top + 6); ctx.stroke(); ctx.fillStyle = ctx.strokeStyle; ctx.font = 'bold 10px system-ui'; ctx.textAlign = 'center'; ctx.fillText(T7.CLS[c] ? T7.CLS[c][0] : c, x, top - 10); }
+        let lastBX = -1e9, lv = 0; for (const [d, c] of p.b || []) { const x = X(d); lv = x - lastBX < 150 ? lv + 1 : 0; lastBX = x; ctx.strokeStyle = T7.CLS[c] ? T7.CLS[c][1] : '#1c2836'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, top - 6); ctx.lineTo(x, top + 6); ctx.stroke(); ctx.fillStyle = ctx.strokeStyle; ctx.font = 'bold 10px system-ui'; ctx.textAlign = 'center'; ctx.fillText(T7.CLS[c] ? T7.CLS[c][0] : c, x, top - 10 - lv * 12); }
         // terremotos
         ctx.fillStyle = '#f7f4ec'; ctx.fillRect(34, yQ0, w - 44, h - yQ0 - 18);
         ctx.strokeStyle = 'rgba(28,40,54,.12)'; ctx.fillStyle = '#5a6878'; ctx.font = '10px system-ui'; ctx.textAlign = 'right';
@@ -108,7 +109,7 @@ H.tab({
         for (const [d, z, m] of p.q || []) { ctx.fillStyle = z < 70 ? 'rgba(242,193,78,.85)' : z < 300 ? 'rgba(224,112,58,.85)' : 'rgba(123,45,139,.85)'; ctx.beginPath(); ctx.arc(X(d), Yq(z), Math.max(1.5, (m - 4.5) * 1.6), 0, 7); ctx.fill(); }
         ctx.save(); ctx.translate(10, (yQ0 + h - 18) / 2); ctx.rotate(-Math.PI / 2); ctx.textAlign = 'center'; ctx.fillStyle = '#5a6878'; ctx.fillText('profundidad de los terremotos (km)', 0, 0); ctx.restore();
         ctx.textAlign = 'center'; for (let d = 0; d <= L; d += L > 2500 ? 500 : 250) ctx.fillText(H.f(d) + ' km', X(d), h - 4);
-        ctx.textAlign = 'left'; ctx.fillStyle = '#1c2836'; ctx.font = '11px system-ui'; ctx.fillText(`Relieve (× ${exag})`, 38, top - 20 < 10 ? 12 : 14);
+        ctx.textAlign = 'left'; ctx.fillStyle = '#1c2836'; ctx.font = '11px system-ui'; ctx.fillText(`Relieve (exageración vertical × ${H.f(exEff, exEff < 10 ? 1 : 0)})`, 38, 12);
         ctx.fillText(p.w || '', 38, top + topoH - 6); ctx.textAlign = 'right'; ctx.fillText(p.e || '', w - 12, top + topoH - 6);
       });
       const loc = H.autoCanvas(cvL, (w) => w * 0.5, (ctx, w, h) => {
@@ -120,7 +121,7 @@ H.tab({
         ctx.fillStyle = '#1c2836'; ctx.font = 'bold 11px system-ui'; ctx.textAlign = 'center'; ctx.fillText(p.w || 'A', Pr.X(p.a[1]), Pr.Y(p.a[0]) - 6); ctx.fillText(p.e || 'B', Pr.X(p.c[1]), Pr.Y(p.c[0]) - 6);
       });
       const sk = H.autoCanvas(cvK, (w) => w * 0.55, (ctx, w, h) => T7B.sketch(ctx, w, h, P[pi].k));
-      const drawAll = () => { prof.redraw(); loc.redraw(); sk.redraw(); txt.innerHTML = `<b>${T7B.KIND[P[pi].k]}.</b> ${P[pi].t}`; };
+      const drawAll = () => { exag = fitEx(); ex.set(exag); prof.redraw(); loc.redraw(); sk.redraw(); txt.innerHTML = `<b>${T7B.KIND[P[pi].k]}.</b> ${P[pi].t}`; };
       drawAll();
     }
 
