@@ -1,7 +1,7 @@
 :root{
   --paper:#f6f3ea; --card:#fffdf8; --ink:#1c2836; --muted:#5a6878; --line:#ddd5c3; --soft:#efe9da;
   --accent:#b4531d; --accent-soft:#f6e3d6; --blue:#1f6f8b; --blue-soft:#dcebf1;
-  --ok:#2d7a4c; --ok-soft:#e1f1e6; --bad:#b0393a; --bad-soft:#f7e1df; --warn:#8a6512; --warn-soft:#f6edd2;
+  --ok:#276b42; --ok-soft:#e1f1e6; --bad:#b0393a; --bad-soft:#f7e1df; --warn:#8a6512; --warn-soft:#f6edd2;
   --land:#e4d3a8; --ocean:#cfe0ea;
   --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;

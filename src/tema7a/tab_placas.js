@@ -91,7 +91,7 @@ H.tab({
     c2.append(H.h('h3', {}, 'Tres tipos de límites'), H.h('p', { class: 'sub' }, 'Longitud de cada tipo de límite en el modelo PB2002 y velocidad relativa media entre las placas. La subducción sola suma más de 40 000 km.'));
     c2.append(H.html(`<div style="overflow-x:auto"><table class="t"><thead><tr><th>Tipo</th><th>Qué ocurre</th><th>Subtipos en PB2002 (longitud)</th><th>Velocidad media</th><th>Ejemplos</th></tr></thead><tbody>
       ${rows.map(([n, cs, q, ex]) => { const Lt = cs.reduce((a, c) => a + (tot[c]?.L || 0), 0), vm = cs.reduce((a, c) => a + (tot[c]?.v || 0), 0) / Lt;
-        return `<tr><td><b>${n}</b></td><td>${q}</td><td>${cs.map((c) => `<span style="color:${T7.CLS[c][1]};font-weight:600">${T7.CLS[c][0]}</span> ${H.f(Math.round((tot[c]?.L || 0) / 1000) * 1000)} km`).join('<br>')}</td><td>${H.f(vm / 10, 1)} cm/año</td><td>${ex}</td></tr>`; }).join('')}
+        return `<tr><td><b>${n}</b></td><td>${q}</td><td>${cs.map((c) => `<span style="color:${H.legible(T7.CLS[c][1])};font-weight:600">${T7.CLS[c][0]}</span> ${H.f(Math.round((tot[c]?.L || 0) / 1000) * 1000)} km`).join('<br>')}</td><td>${H.f(vm / 10, 1)} cm/año</td><td>${ex}</td></tr>`; }).join('')}
       </tbody></table></div>`));
     el.append(c2);
 

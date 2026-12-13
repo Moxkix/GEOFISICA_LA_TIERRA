@@ -39,7 +39,7 @@ H.tab({
       ['fc', 'ecu'], ['fc', 'sab'], ['fc', 'mzn'], ['ft', 'chi'], ['ft', 'med'], ['ft', 'oce'], ['ft', 'con'], ['ff', 'tun'], ['ff', 'hie'],
       ['ecu', 'veg'], ['sab', 'veg'], ['mzn', 'veg'], ['chi', 'veg'], ['med', 'veg'], ['oce', 'veg'], ['con', 'veg'], ['tun', 'veg'], ['hie', 'veg']];
     const ZK = { ecu: 'ecu', sab: 'sab', mzn: 'mzn', chi: 'chi', med: 'med', oce: 'oce', con: 'con', tun: 'tun', hie: 'hie' };
-    let s = `<svg viewBox="0 0 1000 380" role="img" aria-label="Diagrama conceptual del Tema 6"><defs><marker id="ar6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a96a3"/></marker></defs>`;
+    let s = `<svg viewBox="0 0 1000 380" role="group" aria-label="Diagrama conceptual del Tema 6"><defs><marker id="ar6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a96a3"/></marker></defs>`;
     for (const [a, b] of E) {
       const [x1, y1, w1] = N[a], [x2, y2, w2] = N[b];
       if (y1 === y2) { const d = x2 > x1 ? 1 : -1; s += `<path class="edge" d="M${x1 + d * w1 / 2} ${y1} L ${x2 - d * (w2 / 2 + 2)} ${y2}" marker-end="url(#ar6)"/>`; continue; }
@@ -49,7 +49,7 @@ H.tab({
     for (const [k, [x, y, w, label, tab]] of Object.entries(N)) {
       const ext = EXT[tab], cls = k === 'root' ? 'root' : k[0] === 'z' && k.length === 2 ? 'hub' : '';
       const sw = ZK[k] ? `<rect x="${x - w / 2 + 6}" y="${y - 5}" width="10" height="10" rx="2" style="fill:${T6.css(ZK[k])};stroke:rgba(28,40,54,.4)"/>` : '';
-      s += `<g class="node ${cls} ${ext ? 'ext' : ''}" data-tab="${tab}" tabindex="0" role="link" aria-label="${label}${ext ? ' (' + ext.toLowerCase() + ')' : ''}"><rect x="${x - w / 2}" y="${y - 15}" width="${w}" height="30" rx="8"/>${sw}<text x="${x + (sw ? 7 : 0)}" y="${y + 4.5}" text-anchor="middle">${label}</text>${ext ? `<text class="tag" x="${x + w / 2 + 4}" y="${y - 19}" text-anchor="end">${ext} ↗</text>` : ''}</g>`;
+      s += `<g class="node ${cls} ${ext ? 'ext' : ''}" data-tab="${tab}" tabindex="0" role="link"><rect x="${x - w / 2}" y="${y - 15}" width="${w}" height="30" rx="8"/>${sw}<text x="${x + (sw ? 7 : 0)}" y="${y + 4.5}" text-anchor="middle">${label}</text>${ext ? `<text class="tag" x="${x + w / 2 + 4}" y="${y - 19}" text-anchor="end">${ext}<tspan aria-hidden="true"> ↗</tspan></text>` : ''}</g>`;
     }
     s += '</svg>';
     const cmap = H.h('div', { class: 'card cmap wide-svg', html: s });

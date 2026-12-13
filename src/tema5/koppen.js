@@ -41,7 +41,7 @@ const KG = (() => {
   K.code = (t) => K.CODES.indexOf(t) + 1;
   K.css = (t) => `rgb(${(K.COL[t] || [255, 255, 255]).join(',')})`;
   /* texto negro o blanco según el fondo */
-  K.ink = (t) => { const c = K.COL[t] || [255, 255, 255]; return 0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2] > 150 ? '#1c2836' : '#fff'; };
+  K.ink = (t) => { const c = K.COL[t] || [255, 255, 255]; return ((c) => { const L = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; const lum = 0.2126 * L(c[0]) + 0.7152 * L(c[1]) + 0.0722 * L(c[2]); return (1.05 / (lum + 0.05)) >= ((lum + 0.05) / 0.05) ? '#fff' : '#000'; })(c); };
 
   K.GROUP = { A: 'Climas cálidos (tropicales)', B: 'Climas secos', C: 'Climas templados', D: 'Climas fríos (de bosque boreal)', E: 'Climas polares' };
   const L2 = { f: 'húmedo todo el año', s: 'con verano seco', w: 'con invierno seco', m: 'monzónico', W: 'de desierto', S: 'de estepa', T: 'de tundra', F: 'de hielo perpetuo' };

@@ -37,8 +37,8 @@ H.tab({
       { h: 'Mapa', x: 875, items: [['Base geodésica', 'forma'], ['Base matemática: proyección', 'proyecciones'], ['Base matemática: escala', 'escala'], ['Altimetría: relieve', 'relieve'], ['Planimetría', 'relieve']] },
     ];
     const W = 1000, Hh = 420;
-    let s = `<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Mapa conceptual del tema 1">`;
-    const node = (x, y, w, label, tab, cls = '') => `<g class="node ${cls}" data-tab="${tab}" tabindex="0" role="link" aria-label="${label}"><rect x="${x - w / 2}" y="${y - 15}" width="${w}" height="30" rx="8"/><text x="${x}" y="${y + 4.5}" text-anchor="middle">${label}</text></g>`;
+    let s = `<svg viewBox="0 0 ${W} ${Hh}" role="group" aria-label="Mapa conceptual del tema 1">`;
+    const node = (x, y, w, label, tab, cls = '') => `<g class="node ${cls}" data-tab="${tab}" tabindex="0" role="link"><rect x="${x - w / 2}" y="${y - 15}" width="${w}" height="30" rx="8"/><text x="${x}" y="${y + 4.5}" text-anchor="middle">${label}</text></g>`;
     s += `<path class="edge" d="M500 47 V 72 H 125 V 88 M500 72 H 875 V 88 M375 72 V 88 M625 72 V 88"/>`;
     for (const c of cols) {
       const y0 = 140, dy = 52;

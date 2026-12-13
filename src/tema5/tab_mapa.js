@@ -44,7 +44,7 @@ H.tab({
       leg.innerHTML = '';
       const l = T5.legend(KG.CODES, (t, b) => { S.filt = S.filt === t ? null : t; mp.invalidate(); drawLeg(); });
       H.$$('.kl-i', l).forEach((b) => { if (S.filt && b.textContent === S.filt) b.classList.add('on'); });
-      H.$$('.kl-g', l).forEach((g) => { g.style.cursor = 'pointer'; g.title = 'Resaltar el grupo'; g.onclick = () => { S.filt = S.filt === g.textContent ? null : g.textContent; mp.invalidate(); drawLeg(); }; });
+      H.$$('.kl-g', l).forEach((g) => { g.style.cursor = 'pointer'; g.title = 'Resaltar el grupo'; g.tabIndex = 0; g.setAttribute('role', 'button'); g.setAttribute('aria-label', 'Grupo ' + g.textContent); g.setAttribute('aria-pressed', S.filt === g.textContent ? 'true' : 'false'); g.onclick = () => { S.filt = S.filt === g.textContent ? null : g.textContent; mp.invalidate(); drawLeg(); }; g.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); g.click(); } }; });
       leg.append(l, H.html('<p class="hint">Pulsa un tipo (o la letra de un grupo) para resaltarlo; otra vez para quitar el filtro.</p>'));
     };
     drawLeg();

@@ -91,7 +91,7 @@ H.tab({
       ['met', 'sed', 'Erosión (atajo)', 'Una roca metamórfica que aflora se erosiona como cualquier otra y da nuevos sedimentos.'],
       ['sr', 'sed', 'Erosión (atajo)', 'Una roca sedimentaria que emerge vuelve a erosionarse y da sedimentos nuevos.']];
     let sel = 0;
-    let svg = '<svg viewBox="0 0 1000 360" role="img" aria-label="Ciclo de las rocas"><defs><marker id="arc7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a6512"/></marker></defs>';
+    let svg = '<svg viewBox="0 0 1000 360" role="group" aria-label="Ciclo de las rocas"><defs><marker id="arc7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a6512"/></marker></defs>';
     E.forEach(([a, b, l], i) => {
       const [x1, y1] = N[a], [x2, y2] = N[b]; const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy); const off = i >= 5 ? 26 : 0; const nx = -dy / L * off, ny = dx / L * off;
       const sx = x1 + dx * 0.16 + nx, sy = y1 + dy * 0.16 + ny, ex = x2 - dx * 0.16 + nx, ey = y2 - dy * 0.16 + ny; const f = a === 'met' && b === 'sed' ? 0.7 : 0.5, lx = sx + (ex - sx) * f, ly = sy + (ey - sy) * f, pw = Math.max(150, l.length * 7.4 + 24);

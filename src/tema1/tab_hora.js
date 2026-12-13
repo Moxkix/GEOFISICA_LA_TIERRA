@@ -60,7 +60,7 @@ H.tab({
     cv.addEventListener('click', (e) => { const [x, y] = cs.pos(e); const lo = x / cs.w * 360 - 180, la = 90 - (y - P.t) / cs.mh * 180; if (la < -90 || la > 90) return; st.sel = { lat: la, lon: lo, name: 'Punto elegido' }; updAll(); });
     cv.style.cursor = 'crosshair';
 
-    const dateIn = H.h('input', { type: 'date', value: new Date(st.date).toISOString().slice(0, 10) });
+    const dateIn = H.h('input', { type: 'date', 'aria-label': 'Fecha', value: new Date(st.date).toISOString().slice(0, 10) });
     dateIn.onchange = () => { const d = new Date(dateIn.value + 'T00:00:00Z'); if (!isNaN(d)) { st.date = d.getTime(); updAll(); } };
     const tS = H.slider('Hora UTC (tiempo universal)', 0, 23.95, 1 / 12, st.utc, (v) => H.clock(v) + ' UTC', (v) => { st.utc = v; updAll(); });
     const playB = H.h('button', { class: 'btn ghost sm', type: 'button' }, '▶ Animar');

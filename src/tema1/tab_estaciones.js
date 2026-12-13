@@ -230,7 +230,7 @@ H.tab({
     el.append(H.h('div', { class: 'card' }, H.h('h3', {}, 'Zonas terrestres según la inclinación del eje'),
       H.h('div', { class: 'grid2' }, zones, H.h('div', {},
         H.html(`<table class="t"><tbody>
-          <tr><td><b style="color:#a8741a">Intertropical (cálida)</b></td><td>Entre los trópicos. El Sol llega a la vertical dos veces al año (una en los trópicos). Día y noche casi iguales; estaciones marcadas por las lluvias más que por la temperatura. Incluye el cinturón ecuatorial (≈ 5° N–5° S) y las zonas tropicales.</td></tr>
+          <tr><td><b style="color:#87590f">Intertropical (cálida)</b></td><td>Entre los trópicos. El Sol llega a la vertical dos veces al año (una en los trópicos). Día y noche casi iguales; estaciones marcadas por las lluvias más que por la temperatura. Incluye el cinturón ecuatorial (≈ 5° N–5° S) y las zonas tropicales.</td></tr>
           <tr><td><b style="color:#5d7a2e">Templadas</b></td><td>Entre trópicos y círculos polares. Rayos más oblicuos al aumentar la latitud y duración del día muy variable: estaciones térmicas bien marcadas. Transiciones subtropical y subpolar.</td></tr>
           <tr><td><b style="color:#1f6f8b">Polares (frías)</b></td><td>Más allá de los círculos polares. Al menos un día al año sin puesta y otro sin salida del Sol; en los polos, seis meses de día y seis de noche.</td></tr>
           </tbody></table>`),

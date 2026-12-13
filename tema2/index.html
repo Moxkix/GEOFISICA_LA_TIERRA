@@ -12,7 +12,7 @@
 <style>:root{
   --paper:#f6f3ea; --card:#fffdf8; --ink:#1c2836; --muted:#5a6878; --line:#ddd5c3; --soft:#efe9da;
   --accent:#b4531d; --accent-soft:#f6e3d6; --blue:#1f6f8b; --blue-soft:#dcebf1;
-  --ok:#2d7a4c; --ok-soft:#e1f1e6; --bad:#b0393a; --bad-soft:#f7e1df; --warn:#8a6512; --warn-soft:#f6edd2;
+  --ok:#276b42; --ok-soft:#e1f1e6; --bad:#b0393a; --bad-soft:#f7e1df; --warn:#8a6512; --warn-soft:#f6edd2;
   --land:#e4d3a8; --ocean:#cfe0ea;
   --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
@@ -691,6 +691,36 @@ const H = (() => {
   return H;
 })();
 
+/* Oscurece un color (hex) hasta alcanzar el contraste mínimo como texto sobre un fondo dado. */
+H.legible = (hex, bg = '#ffffff', min = 4.6) => {
+  const rgb = (h) => { h = String(h).replace('#', ''); if (h.length === 3) h = h.split('').map((c) => c + c).join(''); return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)); };
+  const lum = (c) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
+  let c = rgb(hex); const lb = lum(rgb(bg));
+  const cr = (x) => { const a = lum(x); return (Math.max(a, lb) + 0.05) / (Math.min(a, lb) + 0.05); };
+  for (let k = 0; k < 40 && cr(c) < min; k++) c = c.map((v) => Math.round(v * 0.92));
+  return '#' + c.map((v) => v.toString(16).padStart(2, '0')).join('');
+};
+
+/* === Accesibilidad: nombre para los controles que solo tienen una etiqueta visual (.lab) o un texto de ejemplo ===
+   Muchos interactivos montan «div.ctrl > div.lab + control»: el lector de pantalla no asociaba esa etiqueta.
+   Se vincula con aria-labelledby; si no hay .lab, el placeholder pasa a ser el nombre. Vigila lo que se pinta después. */
+(() => {
+  let n = 0, pend = false;
+  const campo = (el) => /^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName) && !/^(hidden|button|submit|radio|checkbox|range)$/.test(el.type || '');
+  const conNombre = (el) => (el.labels && el.labels.length) || el.hasAttribute('aria-label') || el.hasAttribute('aria-labelledby');
+  const nombrar = () => {
+    document.querySelectorAll('input, select, textarea').forEach((el) => {
+      if (!campo(el) || conNombre(el)) return;
+      const lab = el.closest('.ctrl') && el.closest('.ctrl').querySelector('.lab');
+      if (lab && lab.textContent.trim()) { if (!lab.id) lab.id = 'lab-auto-' + (++n); el.setAttribute('aria-labelledby', lab.id); return; }
+      if (el.placeholder && el.placeholder.trim()) el.setAttribute('aria-label', el.placeholder.trim());
+    });
+  };
+  new MutationObserver(() => { if (pend) return; pend = true; requestAnimationFrame(() => { pend = false; nombrar(); }); })
+    .observe(document.body, { childList: true, subtree: true });
+  nombrar();
+})();
+
 /* Tema 2 · agrupación de pestañas según el mapa conceptual */
 H.GROUPS = [['', ['inicio']], ['Atmósfera', ['estructura', 'aire']], ['Insolación', ['balance', 'tierramar']], ['Temperatura', ['diario', 'anual', 'isotermas']], ['', ['cuestionario']]];
 H.T1 = '../tema1/index.html';
@@ -894,12 +924,12 @@ H.tab({
       { h: 'La temperatura', x: 830, items: [['Oscilación diaria', 'diario'], ['Variaciones estacionales', 'anual'], ['Régimen térmico', 'anual'], ['Distribución superficial: isotermas', 'isotermas'], ['Estructura térmica en altura', 'estructura']] },
     ];
     const W = 1000, y0 = 142, dy = 48, Hh = y0 + 6.6 * dy;
-    let s = `<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Mapa conceptual del Tema 2">`;
+    let s = `<svg viewBox="0 0 ${W} ${Hh}" role="group" aria-label="Mapa conceptual del Tema 2">`;
     const node = (x, y, w, label, tab, cls = '') => {
       const ext = tab && tab.startsWith('T1:'), dis = !tab;
       const lines = label.length > 36 ? (() => { const k = label.lastIndexOf(' ', 34); return [label.slice(0, k), label.slice(k + 1)]; })() : [label];
       const hh = lines.length > 1 ? 36 : 28;
-      return `<g class="node ${cls} ${dis ? 'dis' : ''} ${ext ? 'ext' : ''}" ${tab ? `data-tab="${tab}" tabindex="0" role="link"` : ''} aria-label="${label}${ext ? ' (Tema 1)' : ''}"><rect x="${x - w / 2}" y="${y - hh / 2}" width="${w}" height="${hh}" rx="8"/>${lines.map((l, i) => `<text x="${x}" y="${y + 4.5 + (i - (lines.length - 1) / 2) * 14}" text-anchor="middle">${l}</text>`).join('')}${ext ? `<text class="tag" x="${x + w / 2 - 6}" y="${y - hh / 2 + 10}" text-anchor="end">TEMA 1 ↗</text>` : ''}</g>`;
+      return `<g class="node ${cls} ${dis ? 'dis' : ''} ${ext ? 'ext' : ''}" ${tab ? `data-tab="${tab}" tabindex="0" role="link"` : ''}><rect x="${x - w / 2}" y="${y - hh / 2}" width="${w}" height="${hh}" rx="8"/>${lines.map((l, i) => `<text x="${x}" y="${y + 4.5 + (i - (lines.length - 1) / 2) * 14}" text-anchor="middle">${l}${i < lines.length - 1 ? ' ' : ''}</text>`).join('')}${ext ? `<text class="tag" x="${x + w / 2 - 6}" y="${y - hh / 2 + 10}" text-anchor="end">TEMA 1<tspan aria-hidden="true"> ↗</tspan></text>` : ''}</g>`;
     };
     s += `<path class="edge" d="M500 46 V 70 H 170 V 84 M500 70 H 830 V 84 M500 70 V 84"/>`;
     for (const c of cols) {
@@ -1757,11 +1787,11 @@ H.tab({
       pr.innerHTML = '';
       pr.append(H.h('p', {}, `1. Temperaturas medias diarias de ${H.MESES[m]} de un año en ${st.name}. Calcula la temperatura media mensual:`),
         H.html(`<p class="small" style="line-height:1.9;color:var(--ink)">${vals.map((v) => `<span class="kbd">${H.f(v, 1)}</span>`).join(' ')}</p>`));
-      const i1 = H.h('input', { type: 'number', step: '0.01', style: { flex: '0 0 140px' } }), r1 = H.h('span');
+      const i1 = H.h('input', { type: 'number', step: '0.01', 'aria-label': 'Temperatura media mensual (°C)', style: { flex: '0 0 140px' } }), r1 = H.h('span');
       const b1 = H.h('button', { class: 'btn sm', type: 'button' }, 'Comprobar'); b1.onclick = () => { const v = parseFloat(String(i1.value).replace(',', '.')); r1.innerHTML = Math.abs(v - mean) < 0.06 ? ' <span class="pill ok">Correcto</span>' : ` <span class="pill ko">No: suma ${H.f(vals.reduce((a, x) => a + x, 0), 1)} / ${nd} días = ${H.f(mean, 2)} °C</span>`; };
       pr.append(H.h('div', { class: 'row', style: { justifyContent: 'flex-start' } }, i1, H.h('span', { style: { flex: 'none' } }, b1)), r1);
       pr.append(H.h('p', { style: { marginTop: '14px' } }, `2. Régimen térmico de ${T2.stLabel(w)} (°C): ${wt.map((v, i) => H.MES3[i] + ' ' + H.f(v, 1)).join(' · ')}. ¿Cuál es su amplitud térmica anual?`));
-      const i2 = H.h('input', { type: 'number', step: '0.1', style: { flex: '0 0 140px' } }), r2 = H.h('span');
+      const i2 = H.h('input', { type: 'number', step: '0.1', 'aria-label': 'Amplitud térmica anual (°C)', style: { flex: '0 0 140px' } }), r2 = H.h('span');
       const b2 = H.h('button', { class: 'btn sm', type: 'button' }, 'Comprobar'); b2.onclick = () => { const v = parseFloat(String(i2.value).replace(',', '.')); const a = Math.max(...wt) - Math.min(...wt); r2.innerHTML = Math.abs(v - a) < 0.06 ? ' <span class="pill ok">Correcto</span>' : ` <span class="pill ko">No: ${H.f(Math.max(...wt), 1)} − (${H.f(Math.min(...wt), 1)}) = ${H.f(a, 1)} °C</span>`; };
       pr.append(H.h('div', { class: 'row', style: { justifyContent: 'flex-start' } }, i2, H.h('span', { style: { flex: 'none' } }, b2)), r2, H.h('p', {}, H.h('button', { class: 'btn ghost sm', type: 'button', onclick: newPr }, 'Otros datos')));
     };

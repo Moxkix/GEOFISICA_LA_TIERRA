@@ -112,7 +112,7 @@ H.tab({
         else { const s = T5.byId(sel.value); c = { T: s.ta.slice(0, 12), P: s.pr.slice(0, 12), lat: s.lat, name: T5.stLabel(s) }; }
         const b = T6.thornthwaite(c.T, c.P, c.lat); data = { b, name: c.name }; st.redraw();
         const dm = b.months.filter((o) => o.def > 5).map((o) => H.MES3[o.m]), em = b.months.filter((o) => o.exc > 5).map((o) => H.MES3[o.m]);
-        out.innerHTML = `<div class="cc-num">ETP ${H.f(b.ETP)} mm · ETR ${H.f(b.ETR)} mm · <b style="color:#b8641d">déficit ${H.f(b.DEF)} mm</b>${dm.length ? ' (' + dm.join(', ') + ')' : ''} · <b style="color:#285aaa">exceso ${H.f(b.EXC)} mm</b>${em.length ? ' (' + em.join(', ') + ')' : ''}</div>`;
+        out.innerHTML = `<div class="cc-num">ETP ${H.f(b.ETP)} mm · ETR ${H.f(b.ETR)} mm · <b style="color:#9c5216">déficit ${H.f(b.DEF)} mm</b>${dm.length ? ' (' + dm.join(', ') + ')' : ''} · <b style="color:#285aaa">exceso ${H.f(b.EXC)} mm</b>${em.length ? ' (' + em.join(', ') + ')' : ''}</div>`;
       };
       sel.onchange = upd; H.onPlace(() => { if (sel.value === 'mun') upd(); });
       box.append(sel, H.h('div', { class: 'viz framed' }, cv), out); upd();

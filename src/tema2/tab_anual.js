@@ -89,11 +89,11 @@ H.tab({
       pr.innerHTML = '';
       pr.append(H.h('p', {}, `1. Temperaturas medias diarias de ${H.MESES[m]} de un año en ${st.name}. Calcula la temperatura media mensual:`),
         H.html(`<p class="small" style="line-height:1.9;color:var(--ink)">${vals.map((v) => `<span class="kbd">${H.f(v, 1)}</span>`).join(' ')}</p>`));
-      const i1 = H.h('input', { type: 'number', step: '0.01', style: { flex: '0 0 140px' } }), r1 = H.h('span');
+      const i1 = H.h('input', { type: 'number', step: '0.01', 'aria-label': 'Temperatura media mensual (°C)', style: { flex: '0 0 140px' } }), r1 = H.h('span');
       const b1 = H.h('button', { class: 'btn sm', type: 'button' }, 'Comprobar'); b1.onclick = () => { const v = parseFloat(String(i1.value).replace(',', '.')); r1.innerHTML = Math.abs(v - mean) < 0.06 ? ' <span class="pill ok">Correcto</span>' : ` <span class="pill ko">No: suma ${H.f(vals.reduce((a, x) => a + x, 0), 1)} / ${nd} días = ${H.f(mean, 2)} °C</span>`; };
       pr.append(H.h('div', { class: 'row', style: { justifyContent: 'flex-start' } }, i1, H.h('span', { style: { flex: 'none' } }, b1)), r1);
       pr.append(H.h('p', { style: { marginTop: '14px' } }, `2. Régimen térmico de ${T2.stLabel(w)} (°C): ${wt.map((v, i) => H.MES3[i] + ' ' + H.f(v, 1)).join(' · ')}. ¿Cuál es su amplitud térmica anual?`));
-      const i2 = H.h('input', { type: 'number', step: '0.1', style: { flex: '0 0 140px' } }), r2 = H.h('span');
+      const i2 = H.h('input', { type: 'number', step: '0.1', 'aria-label': 'Amplitud térmica anual (°C)', style: { flex: '0 0 140px' } }), r2 = H.h('span');
       const b2 = H.h('button', { class: 'btn sm', type: 'button' }, 'Comprobar'); b2.onclick = () => { const v = parseFloat(String(i2.value).replace(',', '.')); const a = Math.max(...wt) - Math.min(...wt); r2.innerHTML = Math.abs(v - a) < 0.06 ? ' <span class="pill ok">Correcto</span>' : ` <span class="pill ko">No: ${H.f(Math.max(...wt), 1)} − (${H.f(Math.min(...wt), 1)}) = ${H.f(a, 1)} °C</span>`; };
       pr.append(H.h('div', { class: 'row', style: { justifyContent: 'flex-start' } }, i2, H.h('span', { style: { flex: 'none' } }, b2)), r2, H.h('p', {}, H.h('button', { class: 'btn ghost sm', type: 'button', onclick: newPr }, 'Otros datos')));
     };

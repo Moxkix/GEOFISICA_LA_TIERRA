@@ -193,11 +193,12 @@ H.tab({
         const a = (i * 22.5 - 90) * H.D2R, len = i % 4 === 0 ? 110 : i % 2 === 0 ? 82 : 62, wid = i % 4 === 0 ? 15 : 9;
         const tx = 150 + len * Math.cos(a), ty = 150 + len * Math.sin(a), lx = 150 + wid * Math.cos(a + Math.PI / 2), ly = 150 + wid * Math.sin(a + Math.PI / 2), rx = 150 - wid * Math.cos(a + Math.PI / 2), ry = 150 - wid * Math.sin(a + Math.PI / 2);
         const col = hl[n] || (i % 4 === 0 ? '#1c2836' : i % 2 === 0 ? '#b4531d' : '#d9b48f');
-        s += `<path data-r="${n}" d="M${lx} ${ly} L${tx} ${ty} L${rx} ${ry}Z" fill="${col}" stroke="#fff" stroke-width="1" style="cursor:pointer"/>`;
+        s += `<path data-r="${n}" d="M${lx} ${ly} L${tx} ${ty} L${rx} ${ry}Z" fill="${col}" stroke="#fff" stroke-width="1" style="cursor:pointer" tabindex="0" role="button" aria-label="Rumbo ${n}"/>`;
         const qx = 150 + (len + 13) * Math.cos(a), qy = 150 + (len + 13) * Math.sin(a);
         if (!ask) s += `<text x="${qx}" y="${qy + 4}" text-anchor="middle" font-size="${i % 4 === 0 ? 14 : 9}" font-weight="700" fill="#1c2836">${n}</text>`;
       });
       s += `</svg>`; rose.innerHTML = s;
+      H.$$('[data-r]', rose).forEach((p) => p.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); p.dispatchEvent(new MouseEvent('click', { bubbles: true })); } }));
       H.$$('[data-r]', rose).forEach((p) => p.addEventListener('click', () => { if (!ask) return; rn++; const ok = p.dataset.r === ask; if (ok) rok++; rmsg.innerHTML = `${ok ? '<span class="pill ok">Bien</span>' : `<span class="pill ko">No</span> Has marcado ${p.dataset.r}.`} Aciertos: ${rok}/${rn}. `; const h = {}; h[ask] = '#2d7a4c'; if (!ok) h[p.dataset.r] = '#b0393a'; drawRose(h); setTimeout(nextQ, 1100); }));
     };
     const nextQ = () => { ask = R16[1 + Math.floor(Math.random() * 15)]; if (ask === 'N') ask = 'NNO'; qlbl.innerHTML = `Marca el rumbo <b>${ask}</b>`; drawRose(); };

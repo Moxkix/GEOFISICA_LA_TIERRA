@@ -46,11 +46,11 @@ H.tab({
     };
     const E = [['atm', 'tem'], ['atm', 'pre'], ['atm', 'pres'], ['atm', 'vie'], ['tem', 'sal'], ['pre', 'sal'], ['tem', 'den'], ['sal', 'den'], ['sal', 'mas'], ['den', 'mas'], ['tem', 'mov'], ['mas', 'mov'], ['pres', 'mov'], ['vie', 'ola'], ['vie', 'cor'], ['vie', 'cli'], ['cor', 'cli'],
       ['luna', 'mar'], ['tec', 'eus'], ['mar', 'oce'], ['mov', 'oce'], ['ola', 'oce'], ['cor', 'oce'], ['eus', 'oce']];
-    let s = `<svg viewBox="0 0 1000 520" role="img" aria-label="Diagrama conceptual del Tema 4"><defs><marker id="ar4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a96a3"/></marker></defs>`;
+    let s = `<svg viewBox="0 0 1000 520" role="group" aria-label="Diagrama conceptual del Tema 4"><defs><marker id="ar4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a96a3"/></marker></defs>`;
     for (const [a, b] of E) { const [x1, y1] = N[a], [x2, y2] = N[b]; const dy = y2 > y1 ? 15 : -15; s += `<path class="edge" d="M${x1} ${y1 + dy} C ${x1} ${(y1 + y2) / 2}, ${x2} ${(y1 + y2) / 2}, ${x2} ${y2 - dy - 2}" marker-end="url(#ar4)"/>`; }
     for (const [k, [x, y, w, label, tab]] of Object.entries(N)) {
       const ext = tab === 'T3', cls = k === 'oce' ? 'root' : k === 'atm' ? 'hub' : k === 'den' ? 'hub' : '';
-      s += `<g class="node ${cls} ${ext ? 'ext' : ''}" data-tab="${tab}" tabindex="0" role="link" aria-label="${label}${ext ? ' (Tema 3)' : ''}"><rect x="${x - w / 2}" y="${y - 15}" width="${w}" height="30" rx="8"/><text x="${x}" y="${y + 4.5}" text-anchor="middle">${label}</text>${ext ? `<text class="tag" x="${x + w / 2 + 6}" y="${y - 20}" text-anchor="end">TEMA 3 ↗</text>` : ''}</g>`;
+      s += `<g class="node ${cls} ${ext ? 'ext' : ''}" data-tab="${tab}" tabindex="0" role="link"><rect x="${x - w / 2}" y="${y - 15}" width="${w}" height="30" rx="8"/><text x="${x}" y="${y + 4.5}" text-anchor="middle">${label}</text>${ext ? `<text class="tag" x="${x + w / 2 + 6}" y="${y - 20}" text-anchor="end">TEMA 3<tspan aria-hidden="true"> ↗</tspan></text>` : ''}</g>`;
     }
     s += `<text x="${(N.tem[0] + N.pre[0]) / 2}" y="154" text-anchor="middle" class="plus">+</text><text x="${(N.pre[0] + N.pres[0]) / 2}" y="154" text-anchor="middle" class="plus">+</text><text x="${(N.pres[0] + N.vie[0]) / 2}" y="154" text-anchor="middle" class="plus">+</text>`;
     s += '</svg>';

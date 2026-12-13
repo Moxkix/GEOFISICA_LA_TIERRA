@@ -12,7 +12,7 @@
 <style>:root{
   --paper:#f6f3ea; --card:#fffdf8; --ink:#1c2836; --muted:#5a6878; --line:#ddd5c3; --soft:#efe9da;
   --accent:#b4531d; --accent-soft:#f6e3d6; --blue:#1f6f8b; --blue-soft:#dcebf1;
-  --ok:#2d7a4c; --ok-soft:#e1f1e6; --bad:#b0393a; --bad-soft:#f7e1df; --warn:#8a6512; --warn-soft:#f6edd2;
+  --ok:#276b42; --ok-soft:#e1f1e6; --bad:#b0393a; --bad-soft:#f7e1df; --warn:#8a6512; --warn-soft:#f6edd2;
   --land:#e4d3a8; --ocean:#cfe0ea;
   --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
@@ -694,6 +694,36 @@ const H = (() => {
     };
   };
   return H;
+})();
+
+/* Oscurece un color (hex) hasta alcanzar el contraste mínimo como texto sobre un fondo dado. */
+H.legible = (hex, bg = '#ffffff', min = 4.6) => {
+  const rgb = (h) => { h = String(h).replace('#', ''); if (h.length === 3) h = h.split('').map((c) => c + c).join(''); return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)); };
+  const lum = (c) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
+  let c = rgb(hex); const lb = lum(rgb(bg));
+  const cr = (x) => { const a = lum(x); return (Math.max(a, lb) + 0.05) / (Math.min(a, lb) + 0.05); };
+  for (let k = 0; k < 40 && cr(c) < min; k++) c = c.map((v) => Math.round(v * 0.92));
+  return '#' + c.map((v) => v.toString(16).padStart(2, '0')).join('');
+};
+
+/* === Accesibilidad: nombre para los controles que solo tienen una etiqueta visual (.lab) o un texto de ejemplo ===
+   Muchos interactivos montan «div.ctrl > div.lab + control»: el lector de pantalla no asociaba esa etiqueta.
+   Se vincula con aria-labelledby; si no hay .lab, el placeholder pasa a ser el nombre. Vigila lo que se pinta después. */
+(() => {
+  let n = 0, pend = false;
+  const campo = (el) => /^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName) && !/^(hidden|button|submit|radio|checkbox|range)$/.test(el.type || '');
+  const conNombre = (el) => (el.labels && el.labels.length) || el.hasAttribute('aria-label') || el.hasAttribute('aria-labelledby');
+  const nombrar = () => {
+    document.querySelectorAll('input, select, textarea').forEach((el) => {
+      if (!campo(el) || conNombre(el)) return;
+      const lab = el.closest('.ctrl') && el.closest('.ctrl').querySelector('.lab');
+      if (lab && lab.textContent.trim()) { if (!lab.id) lab.id = 'lab-auto-' + (++n); el.setAttribute('aria-labelledby', lab.id); return; }
+      if (el.placeholder && el.placeholder.trim()) el.setAttribute('aria-label', el.placeholder.trim());
+    });
+  };
+  new MutationObserver(() => { if (pend) return; pend = true; requestAnimationFrame(() => { pend = false; nombrar(); }); })
+    .observe(document.body, { childList: true, subtree: true });
+  nombrar();
 })();
 
 /* Tema 5 · agrupación de pestañas según el diagrama conceptual del tema */
@@ -1579,7 +1609,7 @@ const KG = (() => {
   K.code = (t) => K.CODES.indexOf(t) + 1;
   K.css = (t) => `rgb(${(K.COL[t] || [255, 255, 255]).join(',')})`;
   /* texto negro o blanco según el fondo */
-  K.ink = (t) => { const c = K.COL[t] || [255, 255, 255]; return 0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2] > 150 ? '#1c2836' : '#fff'; };
+  K.ink = (t) => { const c = K.COL[t] || [255, 255, 255]; return ((c) => { const L = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; const lum = 0.2126 * L(c[0]) + 0.7152 * L(c[1]) + 0.0722 * L(c[2]); return (1.05 / (lum + 0.05)) >= ((lum + 0.05) / 0.05) ? '#fff' : '#000'; })(c); };
 
   K.GROUP = { A: 'Climas cálidos (tropicales)', B: 'Climas secos', C: 'Climas templados', D: 'Climas fríos (de bosque boreal)', E: 'Climas polares' };
   const L2 = { f: 'húmedo todo el año', s: 'con verano seco', w: 'con invierno seco', m: 'monzónico', W: 'de desierto', S: 'de estepa', T: 'de tundra', F: 'de hielo perpetuo' };
@@ -1878,7 +1908,7 @@ H.tab({
     };
     const E = [['fis', 'root'], ['gen', 'root'], ['alg', 'fis'], ['bio', 'fis'], ['geo', 'fis'], ['ele', 'alg'], ['ele', 'geo'], ['fac', 'gen'], ['root', 'div'], ['ele', 'div'], ['fac', 'div'], ['div', 'esp'],
       ['div', 'zon'], ['div', 'reg'], ['div', 'loc'], ['div', 'mic'], ['div', 'tie'], ['zon', 'dz'], ['zon', 'daz'], ['daz', 'sec'], ['daz', 'mon']];
-    let s = `<svg viewBox="0 0 1000 520" role="img" aria-label="Diagrama conceptual del Tema 5"><defs><marker id="ar5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a96a3"/></marker></defs>`;
+    let s = `<svg viewBox="0 0 1000 520" role="group" aria-label="Diagrama conceptual del Tema 5"><defs><marker id="ar5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a96a3"/></marker></defs>`;
     for (const [a, b] of E) {
       const [x1, y1, w1] = N[a], [x2, y2, w2] = N[b];
       if (y1 === y2) { const d = x2 > x1 ? 1 : -1; s += `<path class="edge" d="M${x1 + d * w1 / 2} ${y1} L ${x2 - d * (w2 / 2 + 2)} ${y2}" marker-end="url(#ar5)"/>`; continue; }
@@ -1887,7 +1917,7 @@ H.tab({
     const EXT = { T2: 'TEMA 2', T3: 'TEMA 3', T6: 'TEMA 6' };
     for (const [k, [x, y, w, label, tab]] of Object.entries(N)) {
       const ext = EXT[tab], dis = tab === 'T6', cls = k === 'root' ? 'root' : k === 'div' ? 'hub' : '';
-      s += `<g class="node ${cls} ${ext ? 'ext' : ''} ${dis ? 'dis' : ''}" ${dis ? '' : `data-tab="${tab}" tabindex="0" role="link"`} aria-label="${label}${ext ? ' (' + ext.toLowerCase() + ')' : ''}"><rect x="${x - w / 2}" y="${y - 15}" width="${w}" height="30" rx="8"/><text x="${x}" y="${y + 4.5}" text-anchor="middle">${label}</text>${ext ? `<text class="tag" x="${x + w / 2 + 4}" y="${y - 19}" text-anchor="end">${ext}${dis ? ' · PRÓXIMAMENTE' : ' ↗'}</text>` : ''}</g>`;
+      s += `<g class="node ${cls} ${ext ? 'ext' : ''} ${dis ? 'dis' : ''}" ${dis ? '' : `data-tab="${tab}" tabindex="0" role="link"`}><rect x="${x - w / 2}" y="${y - 15}" width="${w}" height="30" rx="8"/><text x="${x}" y="${y + 4.5}" text-anchor="middle">${label}</text>${ext ? `<text class="tag" x="${x + w / 2 + 4}" y="${y - 19}" text-anchor="end">${ext}${dis ? ' · PRÓXIMAMENTE' : '<tspan aria-hidden="true"> ↗</tspan>'}</text>` : ''}</g>`;
     }
     s += '</svg>';
     const cmap = H.h('div', { class: 'card cmap wide-svg', html: s });
@@ -2297,7 +2327,7 @@ H.tab({
       leg.innerHTML = '';
       const l = T5.legend(KG.CODES, (t, b) => { S.filt = S.filt === t ? null : t; mp.invalidate(); drawLeg(); });
       H.$$('.kl-i', l).forEach((b) => { if (S.filt && b.textContent === S.filt) b.classList.add('on'); });
-      H.$$('.kl-g', l).forEach((g) => { g.style.cursor = 'pointer'; g.title = 'Resaltar el grupo'; g.onclick = () => { S.filt = S.filt === g.textContent ? null : g.textContent; mp.invalidate(); drawLeg(); }; });
+      H.$$('.kl-g', l).forEach((g) => { g.style.cursor = 'pointer'; g.title = 'Resaltar el grupo'; g.tabIndex = 0; g.setAttribute('role', 'button'); g.setAttribute('aria-label', 'Grupo ' + g.textContent); g.setAttribute('aria-pressed', S.filt === g.textContent ? 'true' : 'false'); g.onclick = () => { S.filt = S.filt === g.textContent ? null : g.textContent; mp.invalidate(); drawLeg(); }; g.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); g.click(); } }; });
       leg.append(l, H.html('<p class="hint">Pulsa un tipo (o la letra de un grupo) para resaltarlo; otra vez para quitar el filtro.</p>'));
     };
     drawLeg();

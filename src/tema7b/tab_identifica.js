@@ -107,7 +107,7 @@ H.tab({
       }
       const p = H.place, PP = p.lat < 30 ? Pc : P; T7.marker(ctx, PP.X(p.lon), PP.Y(p.lat), '', '#1c2836');
     });
-    const show = (s) => { const c = R.CAT[s[3]]; info.innerHTML = `<b>${s[0]}</b> · <span style="color:${c[1]}">${c[0]}</span>. ${s[4]} `; const b = H.h('a', { href: '#' + c[2] }, 'Ver la pestaña →'); info.append(b); };
+    const show = (s) => { const c = R.CAT[s[3]]; info.innerHTML = `<b>${s[0]}</b> · <span style="color:${H.legible(c[1], getComputedStyle(info).backgroundColor.match(/\d+/g).slice(0, 3).map((v) => (+v).toString(16).padStart(2, '0')).join(''))}">${c[0]}</span>. ${s[4]} `; const b = H.h('a', { href: '#' + c[2] }, 'Ver la pestaña →'); info.append(b); };
     cvM.addEventListener('click', (e) => { const [x, y] = map.pos(e); let best = null, bd = 14; for (const [hx, hy, s] of hits) { const d = Math.hypot(hx - x, hy - y); if (d < bd) { bd = d; best = s; } } if (best) show(best); });
     const upn = () => {
       const p = H.place; near.innerHTML = '';

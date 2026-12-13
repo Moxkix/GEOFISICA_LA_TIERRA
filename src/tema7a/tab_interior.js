@@ -142,7 +142,7 @@ H.tab({
       S: ['S', '#b0393a', 'directa por el manto'], Sdiff: ['S difractada', '#e4a1a1', 'roza el núcleo: muy débil'], SKS: ['SKS', '#d88a2c', 'cruza el núcleo como onda P'] };
     const on = { P: true, Pdiff: false, PKP: true, PKIKP: true, S: false, Sdiff: false, SKS: false };
     const chks = H.h('div', { class: 'row', style: { gap: '4px 12px', justifyContent: 'flex-start', margin: '0 0 8px' } });
-    for (const k of Object.keys(PH)) { const c = H.h('input', { type: 'checkbox' }); c.checked = on[k]; c.onchange = () => { on[k] = c.checked; wave.redraw(); }; chks.append(H.h('label', { class: 'chk', style: { flex: 'none' } }, c, H.html(`<span><b style="color:${PH[k][1]}">${PH[k][0]}</b></span>`))); }
+    for (const k of Object.keys(PH)) { const c = H.h('input', { type: 'checkbox' }); c.checked = on[k]; c.onchange = () => { on[k] = c.checked; wave.redraw(); }; chks.append(H.h('label', { class: 'chk', style: { flex: 'none' } }, c, H.html(`<span><i aria-hidden="true" style="display:inline-block;width:.8em;height:.8em;border-radius:2px;margin-right:.35em;vertical-align:-.05em;background:${PH[k][1]}"></i><b>${PH[k][0]}</b></span>`))); }
     let dist = 60;
     const dsl = H.slider('Distancia del sismógrafo al epicentro', 0, 180, 1, dist, (v) => H.f(v) + '° · ' + H.f(v * 111.2) + ' km', (v) => { dist = v; wave.redraw(); tt.draw(ttOpts()); arr(); });
     const pre = H.h('div', { class: 'row', style: { gap: '6px', margin: '0 0 8px', justifyContent: 'flex-start' } });

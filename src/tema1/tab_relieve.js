@@ -123,7 +123,7 @@ H.tab({
       order = [...names].sort(() => Math.random() - 0.5).slice(0, 6); formBox.innerHTML = ''; selects = []; res.innerHTML = '';
       order.forEach((nm, i) => {
         const c = H.h('canvas', { style: { width: '100%', height: 'auto', borderRadius: '6px', border: '1px solid var(--line)' } }); drawForm(FORMS[nm], c);
-        const sel = H.h('select', {}, H.h('option', { value: '' }, '¿Qué forma es?'), ...names.map((n) => H.h('option', { value: n }, n)));
+        const sel = H.h('select', { 'aria-label': '¿Qué forma es? Figura ' + (i + 1) }, H.h('option', { value: '' }, '¿Qué forma es?'), ...names.map((n) => H.h('option', { value: n }, n)));
         selects.push(sel); formBox.append(H.h('div', {}, c, sel));
       });
     };

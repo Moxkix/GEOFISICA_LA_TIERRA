@@ -38,7 +38,7 @@ H.tab({
       t7b: [500, 330, 420, 'Rocas, tiempo geológico, pliegues y fallas', 'T7B'],
     };
     const E = [['root', 'est'], ['root', 'din'], ['est', 'cor'], ['est', 'man'], ['est', 'nuc'], ['man', 'lit'], ['cor', 'lit'], ['din', 'der'], ['din', 'tec'], ['der', 'fon'], ['fon', 'tec'], ['tec', 'bor'], ['root', 't7b']];
-    let s = '<svg viewBox="0 0 1000 360" role="img" aria-label="Diagrama conceptual del Tema 7a"><defs><marker id="ar7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a96a3"/></marker></defs>';
+    let s = '<svg viewBox="0 0 1000 360" role="group" aria-label="Diagrama conceptual del Tema 7a"><defs><marker id="ar7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a96a3"/></marker></defs>';
     for (const [a, b] of E) {
       const [x1, y1, w1] = N[a], [x2, y2, w2] = N[b];
       if (y1 === y2) { const d = x2 > x1 ? 1 : -1; s += `<path class="edge" d="M${x1 + d * w1 / 2} ${y1} L ${x2 - d * (w2 / 2 + 2)} ${y2}" marker-end="url(#ar7)"/>`; continue; }
@@ -47,7 +47,7 @@ H.tab({
     }
     for (const [k, [x, y, w, label, tab]] of Object.entries(N)) {
       const ext = tab === 'T7B', cls = k === 'root' ? 'root' : ['est', 'din'].includes(k) ? 'hub' : '';
-      s += `<g class="node ${cls} ${ext ? 'ext' : ''}" data-tab="${tab}" tabindex="0" role="link" aria-label="${label}"><rect x="${x - w / 2}" y="${y - 15}" width="${w}" height="30" rx="8"/><text x="${x}" y="${y + 4.5}" text-anchor="middle">${label}</text>${ext ? `<text class="tag" x="${x + w / 2 + 4}" y="${y - 19}" text-anchor="end">TEMA 7b ↗</text>` : ''}</g>`;
+      s += `<g class="node ${cls} ${ext ? 'ext' : ''}" data-tab="${tab}" tabindex="0" role="link"><rect x="${x - w / 2}" y="${y - 15}" width="${w}" height="30" rx="8"/><text x="${x}" y="${y + 4.5}" text-anchor="middle">${label}</text>${ext ? `<text class="tag" x="${x + w / 2 + 4}" y="${y - 19}" text-anchor="end">TEMA 7b<tspan aria-hidden="true"> ↗</tspan></text>` : ''}</g>`;
     }
     s += '</svg>';
     const cmap = H.h('div', { class: 'card cmap wide-svg', html: s });

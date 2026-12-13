@@ -59,7 +59,7 @@ const T6 = (() => {
   const OWN = { sec: [232, 196, 130], cw: [150, 185, 130], con: [170, 145, 225] }; // colores propios donde los de Köppen se confunden
   T.col = (key) => OWN[key] || KG.COL[T.ZON[key].k];
   T.css = (key) => `rgb(${T.col(key).join(',')})`;
-  T.ink = (key) => { const c = T.col(key); return 0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2] > 150 ? '#1c2836' : '#fff'; };
+  T.ink = (key) => { const c = T.col(key); return ((c) => { const L = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; const lum = 0.2126 * L(c[0]) + 0.7152 * L(c[1]) + 0.0722 * L(c[2]); return (1.05 / (lum + 0.05)) >= ((lum + 0.05) / 0.05) ? '#fff' : '#000'; })(c); };
   T.chip = (key, txt) => `<span class="kchip zchip" style="background:${T.css(key)};color:${T.ink(key)}">${txt || T.ZON[key].s}</span>`;
   /* leyenda de climas zonales agrupada por zonas; onPick(key) resalta uno */
   T.legend = (onPick, isOn = () => false, keys = T.KEYS) => {

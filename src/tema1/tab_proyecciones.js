@@ -208,7 +208,7 @@ H.tab({
     const lonS = H.slider('Meridiano central', -180, 180, 5, 0, (v) => v === 0 ? '0° (Greenwich)' : Math.abs(v) + '° ' + (v > 0 ? 'E' : 'O'), (v) => { if (s.key === 'tm') s.tmLon = v; else s.lon0 = v; s.at = null; cs.redraw(); });
     const chk = (k, lbl) => { const c = H.h('input', { type: 'checkbox', checked: s[k] }); c.onchange = () => { s[k] = c.checked; cs.redraw(); }; return H.h('label', { class: 'chk' }, c, lbl); };
     const tsChk = H.h('input', { type: 'checkbox' }); tsChk.onchange = () => { s.truesize = tsChk.checked; tsBox.style.display = s.truesize ? '' : 'none'; cs.redraw(); };
-    const shapeSel = H.h('select', {}, ...Object.keys(SHAPES).map((k) => H.h('option', { value: k, selected: k === s.shape }, k)));
+    const shapeSel = H.h('select', { 'aria-label': 'Forma que se desplaza por el mapa' }, ...Object.keys(SHAPES).map((k) => H.h('option', { value: k, selected: k === s.shape }, k)));
     shapeSel.onchange = () => { s.shape = shapeSel.value; s.at = null; cs.redraw(); };
     const tsBox = H.h('div', { style: { display: 'none', marginTop: '8px' } }, H.h('div', { class: 'row' }, shapeSel), H.h('p', { class: 'small' }, 'Arrastra sobre el mapa para mover la forma. En gris, su posición real; en naranja, la forma desplazada, con su superficie real, tal como la dibuja la proyección.'), tsInfo);
     const refresh = () => {

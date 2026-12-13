@@ -68,7 +68,7 @@ H.tab({
     for (const [k, n, ms] of PER) {
       const tr = H.h('tr', {}, H.h('td', {}, H.h('b', {}, n)));
       for (const [id] of CITIES) { const s = T5.byId(id); tr.append(H.h('td', { class: 'small' }, `máx. ${T5.fT(mean(s.tx, ms), 0)} · mín. ${T5.fT(mean(s.tn, ms), 0)} · ${H.f(ms.reduce((x, m) => x + s.pr[m], 0) / ms.length)} mm/mes`)); }
-      const sel = H.h('select', {}); sel.append(H.h('option', { value: '' }, 'Elige…')); CITIES.forEach(([, c]) => sel.append(H.h('option', { value: c }, c))); sels[k] = sel;
+      const sel = H.h('select', { 'aria-label': 'Tu elección para ' + n }); sel.append(H.h('option', { value: '' }, 'Elige…')); CITIES.forEach(([, c]) => sel.append(H.h('option', { value: c }, c))); sels[k] = sel;
       tr.append(H.h('td', {}, sel)); tb.append(tr);
     }
     tbl.append(tb);

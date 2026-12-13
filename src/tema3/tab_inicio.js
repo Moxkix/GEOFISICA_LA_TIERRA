@@ -36,12 +36,12 @@ H.tab({
       { h: 'La humedad atmosférica', x: 745, items: [['Ciclo hidrológico del agua', 'precipitacion'], ['Evaporación', 'precipitacion'], ['Saturación por ascendencia (adiabática)', 'adiabatico'], ['Saturación por contacto (nieblas)', null], ['Formación de nubes: convectiva, orográfica, frontal', 'frentes'], ['Mecanismos de precipitación', null], ['Distribución de la precipitación', 'precipitacion'], ['Variaciones estacionales y régimen', 'regimenes']] },
     ];
     const W = 1000, y0 = 142, dy = 46, Hh = y0 + 7.8 * dy;
-    let s = `<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Mapa conceptual del Tema 3">`;
+    let s = `<svg viewBox="0 0 ${W} ${Hh}" role="group" aria-label="Mapa conceptual del Tema 3">`;
     const node = (x, y, w, label, tab, cls = '') => {
       const ext = tab && tab.startsWith('T1:'), dis = !tab;
       const lines = label.length > 44 ? (() => { const k = label.lastIndexOf(' ', 42); return [label.slice(0, k), label.slice(k + 1)]; })() : [label];
       const hh = lines.length > 1 ? 36 : 28;
-      return `<g class="node ${cls} ${dis ? 'dis' : ''} ${ext ? 'ext' : ''}" ${tab ? `data-tab="${tab}" tabindex="0" role="link"` : ''} aria-label="${label}${ext ? ' (Tema 1)' : ''}"><rect x="${x - w / 2}" y="${y - hh / 2}" width="${w}" height="${hh}" rx="8"/>${lines.map((l, i) => `<text x="${x}" y="${y + 4.5 + (i - (lines.length - 1) / 2) * 14}" text-anchor="middle">${l}</text>`).join('')}${ext ? `<text class="tag" x="${x + w / 2 - 6}" y="${y - hh / 2 + 10}" text-anchor="end">TEMA 1 ↗</text>` : ''}</g>`;
+      return `<g class="node ${cls} ${dis ? 'dis' : ''} ${ext ? 'ext' : ''}" ${tab ? `data-tab="${tab}" tabindex="0" role="link"` : ''}><rect x="${x - w / 2}" y="${y - hh / 2}" width="${w}" height="${hh}" rx="8"/>${lines.map((l, i) => `<text x="${x}" y="${y + 4.5 + (i - (lines.length - 1) / 2) * 14}" text-anchor="middle">${l}${i < lines.length - 1 ? ' ' : ''}</text>`).join('')}${ext ? `<text class="tag" x="${x + w / 2 - 6}" y="${y - hh / 2 + 10}" text-anchor="end">TEMA 1<tspan aria-hidden="true"> ↗</tspan></text>` : ''}</g>`;
     };
     s += `<path class="edge" d="M500 46 V 70 H 255 V 84 M500 70 H 745 V 84"/>`;
     for (const c of cols) {

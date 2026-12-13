@@ -424,3 +424,33 @@ const H = (() => {
   };
   return H;
 })();
+
+/* Oscurece un color (hex) hasta alcanzar el contraste mínimo como texto sobre un fondo dado. */
+H.legible = (hex, bg = '#ffffff', min = 4.6) => {
+  const rgb = (h) => { h = String(h).replace('#', ''); if (h.length === 3) h = h.split('').map((c) => c + c).join(''); return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)); };
+  const lum = (c) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
+  let c = rgb(hex); const lb = lum(rgb(bg));
+  const cr = (x) => { const a = lum(x); return (Math.max(a, lb) + 0.05) / (Math.min(a, lb) + 0.05); };
+  for (let k = 0; k < 40 && cr(c) < min; k++) c = c.map((v) => Math.round(v * 0.92));
+  return '#' + c.map((v) => v.toString(16).padStart(2, '0')).join('');
+};
+
+/* === Accesibilidad: nombre para los controles que solo tienen una etiqueta visual (.lab) o un texto de ejemplo ===
+   Muchos interactivos montan «div.ctrl > div.lab + control»: el lector de pantalla no asociaba esa etiqueta.
+   Se vincula con aria-labelledby; si no hay .lab, el placeholder pasa a ser el nombre. Vigila lo que se pinta después. */
+(() => {
+  let n = 0, pend = false;
+  const campo = (el) => /^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName) && !/^(hidden|button|submit|radio|checkbox|range)$/.test(el.type || '');
+  const conNombre = (el) => (el.labels && el.labels.length) || el.hasAttribute('aria-label') || el.hasAttribute('aria-labelledby');
+  const nombrar = () => {
+    document.querySelectorAll('input, select, textarea').forEach((el) => {
+      if (!campo(el) || conNombre(el)) return;
+      const lab = el.closest('.ctrl') && el.closest('.ctrl').querySelector('.lab');
+      if (lab && lab.textContent.trim()) { if (!lab.id) lab.id = 'lab-auto-' + (++n); el.setAttribute('aria-labelledby', lab.id); return; }
+      if (el.placeholder && el.placeholder.trim()) el.setAttribute('aria-label', el.placeholder.trim());
+    });
+  };
+  new MutationObserver(() => { if (pend) return; pend = true; requestAnimationFrame(() => { pend = false; nombrar(); }); })
+    .observe(document.body, { childList: true, subtree: true });
+  nombrar();
+})();

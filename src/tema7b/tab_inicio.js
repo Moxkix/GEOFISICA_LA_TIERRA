@@ -37,7 +37,7 @@ H.tab({
       t7a: [500, 330, 420, 'Estructura interna, deriva y placas (7a)', 'T7A'],
     };
     const E = [['root', 'lit'], ['root', 'tie'], ['root', 'tec'], ['lit', 'ign'], ['lit', 'sed'], ['lit', 'met'], ['ign', 'cic'], ['sed', 'cic'], ['met', 'cic'], ['tie', 'dat'], ['tec', 'ple'], ['tec', 'fal'], ['ple', 'rel'], ['dat', 'ide'], ['root', 't7a']];
-    let s = '<svg viewBox="0 0 1000 360" role="img" aria-label="Diagrama conceptual del Tema 7b"><defs><marker id="ar7b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a96a3"/></marker></defs>';
+    let s = '<svg viewBox="0 0 1000 360" role="group" aria-label="Diagrama conceptual del Tema 7b"><defs><marker id="ar7b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a96a3"/></marker></defs>';
     for (const [a, b] of E) {
       const [x1, y1] = N[a], [x2, y2] = N[b];
       if (b === 't7a') { s += `<path class="edge thin" d="M${x1 + 130} ${y1} H 960 Q 978 ${y1} 978 ${y1 + 18} V ${y2 - 18} Q 978 ${y2} 960 ${y2} H ${x2 + 214}" marker-end="url(#ar7b)"/>`; continue; }
@@ -45,7 +45,7 @@ H.tab({
     }
     for (const [k, [x, y, w, label, tab]] of Object.entries(N)) {
       const ext = tab === 'T7A', cls = k === 'root' ? 'root' : ['lit', 'tie', 'tec'].includes(k) ? 'hub' : '';
-      s += `<g class="node ${cls} ${ext ? 'ext' : ''}" data-tab="${tab}" tabindex="0" role="link" aria-label="${label}"><rect x="${x - w / 2}" y="${y - 15}" width="${w}" height="30" rx="8"/><text x="${x}" y="${y + 4.5}" text-anchor="middle">${label}</text>${ext ? `<text class="tag" x="${x + w / 2 + 4}" y="${y - 19}" text-anchor="end">TEMA 7a ↗</text>` : ''}</g>`;
+      s += `<g class="node ${cls} ${ext ? 'ext' : ''}" data-tab="${tab}" tabindex="0" role="link"><rect x="${x - w / 2}" y="${y - 15}" width="${w}" height="30" rx="8"/><text x="${x}" y="${y + 4.5}" text-anchor="middle">${label}</text>${ext ? `<text class="tag" x="${x + w / 2 + 4}" y="${y - 19}" text-anchor="end">TEMA 7a<tspan aria-hidden="true"> ↗</tspan></text>` : ''}</g>`;
     }
     s += '</svg>';
     const cmap = H.h('div', { class: 'card cmap wide-svg', html: s });

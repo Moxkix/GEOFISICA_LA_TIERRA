@@ -12,7 +12,7 @@
 <style>:root{
   --paper:#f6f3ea; --card:#fffdf8; --ink:#1c2836; --muted:#5a6878; --line:#ddd5c3; --soft:#efe9da;
   --accent:#b4531d; --accent-soft:#f6e3d6; --blue:#1f6f8b; --blue-soft:#dcebf1;
-  --ok:#2d7a4c; --ok-soft:#e1f1e6; --bad:#b0393a; --bad-soft:#f7e1df; --warn:#8a6512; --warn-soft:#f6edd2;
+  --ok:#276b42; --ok-soft:#e1f1e6; --bad:#b0393a; --bad-soft:#f7e1df; --warn:#8a6512; --warn-soft:#f6edd2;
   --land:#e4d3a8; --ocean:#cfe0ea;
   --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
@@ -692,6 +692,36 @@ const H = (() => {
     };
   };
   return H;
+})();
+
+/* Oscurece un color (hex) hasta alcanzar el contraste mínimo como texto sobre un fondo dado. */
+H.legible = (hex, bg = '#ffffff', min = 4.6) => {
+  const rgb = (h) => { h = String(h).replace('#', ''); if (h.length === 3) h = h.split('').map((c) => c + c).join(''); return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)); };
+  const lum = (c) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
+  let c = rgb(hex); const lb = lum(rgb(bg));
+  const cr = (x) => { const a = lum(x); return (Math.max(a, lb) + 0.05) / (Math.min(a, lb) + 0.05); };
+  for (let k = 0; k < 40 && cr(c) < min; k++) c = c.map((v) => Math.round(v * 0.92));
+  return '#' + c.map((v) => v.toString(16).padStart(2, '0')).join('');
+};
+
+/* === Accesibilidad: nombre para los controles que solo tienen una etiqueta visual (.lab) o un texto de ejemplo ===
+   Muchos interactivos montan «div.ctrl > div.lab + control»: el lector de pantalla no asociaba esa etiqueta.
+   Se vincula con aria-labelledby; si no hay .lab, el placeholder pasa a ser el nombre. Vigila lo que se pinta después. */
+(() => {
+  let n = 0, pend = false;
+  const campo = (el) => /^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName) && !/^(hidden|button|submit|radio|checkbox|range)$/.test(el.type || '');
+  const conNombre = (el) => (el.labels && el.labels.length) || el.hasAttribute('aria-label') || el.hasAttribute('aria-labelledby');
+  const nombrar = () => {
+    document.querySelectorAll('input, select, textarea').forEach((el) => {
+      if (!campo(el) || conNombre(el)) return;
+      const lab = el.closest('.ctrl') && el.closest('.ctrl').querySelector('.lab');
+      if (lab && lab.textContent.trim()) { if (!lab.id) lab.id = 'lab-auto-' + (++n); el.setAttribute('aria-labelledby', lab.id); return; }
+      if (el.placeholder && el.placeholder.trim()) el.setAttribute('aria-label', el.placeholder.trim());
+    });
+  };
+  new MutationObserver(() => { if (pend) return; pend = true; requestAnimationFrame(() => { pend = false; nombrar(); }); })
+    .observe(document.body, { childList: true, subtree: true });
+  nombrar();
 })();
 
 /* Tema 3 · agrupación de pestañas según los mapas conceptuales */
@@ -1414,12 +1444,12 @@ H.tab({
       { h: 'La humedad atmosférica', x: 745, items: [['Ciclo hidrológico del agua', 'precipitacion'], ['Evaporación', 'precipitacion'], ['Saturación por ascendencia (adiabática)', 'adiabatico'], ['Saturación por contacto (nieblas)', null], ['Formación de nubes: convectiva, orográfica, frontal', 'frentes'], ['Mecanismos de precipitación', null], ['Distribución de la precipitación', 'precipitacion'], ['Variaciones estacionales y régimen', 'regimenes']] },
     ];
     const W = 1000, y0 = 142, dy = 46, Hh = y0 + 7.8 * dy;
-    let s = `<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Mapa conceptual del Tema 3">`;
+    let s = `<svg viewBox="0 0 ${W} ${Hh}" role="group" aria-label="Mapa conceptual del Tema 3">`;
     const node = (x, y, w, label, tab, cls = '') => {
       const ext = tab && tab.startsWith('T1:'), dis = !tab;
       const lines = label.length > 44 ? (() => { const k = label.lastIndexOf(' ', 42); return [label.slice(0, k), label.slice(k + 1)]; })() : [label];
       const hh = lines.length > 1 ? 36 : 28;
-      return `<g class="node ${cls} ${dis ? 'dis' : ''} ${ext ? 'ext' : ''}" ${tab ? `data-tab="${tab}" tabindex="0" role="link"` : ''} aria-label="${label}${ext ? ' (Tema 1)' : ''}"><rect x="${x - w / 2}" y="${y - hh / 2}" width="${w}" height="${hh}" rx="8"/>${lines.map((l, i) => `<text x="${x}" y="${y + 4.5 + (i - (lines.length - 1) / 2) * 14}" text-anchor="middle">${l}</text>`).join('')}${ext ? `<text class="tag" x="${x + w / 2 - 6}" y="${y - hh / 2 + 10}" text-anchor="end">TEMA 1 ↗</text>` : ''}</g>`;
+      return `<g class="node ${cls} ${dis ? 'dis' : ''} ${ext ? 'ext' : ''}" ${tab ? `data-tab="${tab}" tabindex="0" role="link"` : ''}><rect x="${x - w / 2}" y="${y - hh / 2}" width="${w}" height="${hh}" rx="8"/>${lines.map((l, i) => `<text x="${x}" y="${y + 4.5 + (i - (lines.length - 1) / 2) * 14}" text-anchor="middle">${l}${i < lines.length - 1 ? ' ' : ''}</text>`).join('')}${ext ? `<text class="tag" x="${x + w / 2 - 6}" y="${y - hh / 2 + 10}" text-anchor="end">TEMA 1<tspan aria-hidden="true"> ↗</tspan></text>` : ''}</g>`;
     };
     s += `<path class="edge" d="M500 46 V 70 H 255 V 84 M500 70 H 745 V 84"/>`;
     for (const c of cols) {
@@ -2241,12 +2271,12 @@ H.tab({
     };
     const Yz = (z) => 500 - z * 35;
     const puffs = (cx, cy, r, n, sp, col) => { let o = ''; for (let i = 0; i < n; i++) o += `<circle cx="${cx + (i - (n - 1) / 2) * sp}" cy="${cy - Math.sin(i * 1.7) * r * 0.25}" r="${r * (0.8 + 0.3 * Math.abs(Math.sin(i * 2.3)))}" fill="${col}"/>`; return o; };
-    let svg = `<svg viewBox="0 0 1000 540" role="img" aria-label="Atlas de nubes por altitud"><defs><linearGradient id="sky3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6aa3d6"/><stop offset="1" stop-color="#cfe6f6"/></linearGradient></defs>
+    let svg = `<svg viewBox="0 0 1000 540" role="group" aria-label="Atlas de nubes por altitud"><defs><linearGradient id="sky3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6aa3d6"/><stop offset="1" stop-color="#cfe6f6"/></linearGradient></defs>
       <rect x="0" y="0" width="1000" height="510" fill="url(#sky3)"/><rect x="0" y="500" width="1000" height="40" fill="#b9a675"/>`;
     for (let z = 0; z <= 13; z += 1) svg += `<line x1="40" x2="48" y1="${Yz(z)}" y2="${Yz(z)}" stroke="#1c2836"/>${z % 2 === 0 ? `<text x="36" y="${Yz(z) + 4}" text-anchor="end" font-size="11" fill="#1c2836">${z} km</text>` : ''}`;
     svg += `<line x1="48" x2="48" y1="${Yz(13)}" y2="500" stroke="#1c2836"/><line x1="52" x2="990" y1="${Yz(2)}" y2="${Yz(2)}" stroke="#fff" stroke-dasharray="4 6" opacity=".7"/><line x1="52" x2="990" y1="${Yz(7)}" y2="${Yz(7)}" stroke="#fff" stroke-dasharray="4 6" opacity=".7"/><line x1="52" x2="990" y1="${Yz(5)}" y2="${Yz(5)}" stroke="#fff" stroke-dasharray="1 5" opacity=".6"/>`;
     svg += `<text x="985" y="${Yz(9.5)}" text-anchor="end" font-size="12" fill="#fff" font-weight="700">ALTAS</text><text x="985" y="${Yz(4.5)}" text-anchor="end" font-size="12" fill="#fff" font-weight="700">MEDIAS</text><text x="985" y="${Yz(1.2)}" text-anchor="end" font-size="12" fill="#fff" font-weight="700">BAJAS</text>`;
-    const g = (k, inner, lx, lz) => `<g class="cloud" data-k="${k}" tabindex="0" role="button" aria-label="${INFO[k][0]}" style="cursor:pointer">${inner}<text x="${lx}" y="${Yz(lz)}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1c2836" style="paint-order:stroke" stroke="#fff" stroke-width="3">${k}</text></g>`;
+    const g = (k, inner, lx, lz) => `<g class="cloud" data-k="${k}" tabindex="0" role="button" aria-label="${k}: ${INFO[k][0]}" style="cursor:pointer">${inner}<text x="${lx}" y="${Yz(lz)}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1c2836" style="paint-order:stroke" stroke="#fff" stroke-width="3">${k}</text></g>`;
     // altas
     svg += g('Cc', Array.from({ length: 4 }, (_, j) => Array.from({ length: 9 }, (_, i) => `<circle cx="${85 + i * 22 + (j % 2) * 10}" cy="${Yz(8.9) + j * 12}" r="5.5" fill="#fff" opacity=".95"/>`).join('')).join(''), 175, 9.6);
     svg += g('Cs', `<rect x="300" y="${Yz(8.6)}" width="230" height="40" rx="18" fill="#fff" opacity=".55"/><circle cx="470" cy="${Yz(7.9)}" r="12" fill="#ffe680"/><circle cx="470" cy="${Yz(7.9)}" r="34" fill="none" stroke="#fff" stroke-width="3" opacity=".9"/>`, 360, 9.2);
