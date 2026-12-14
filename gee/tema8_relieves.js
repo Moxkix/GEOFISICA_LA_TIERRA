@@ -5,10 +5,8 @@
 //
 // Lanza 2 exportaciones a Google Drive, carpeta GEE_tema8:
 //
-//   1. t8_dem_sitios.tif  UNA sola imagen con una banda por lugar (enteros de 16 bits, metros).
-//      Cada banda es un recuadro de 240 × 240 celdas recortado alrededor del lugar
-//      y colocado en un mosaico de 6 columnas, para no lanzar 30 tareas.
-//      El orden de las bandas y los recuadros van en la lista SITIOS de abajo.
+//   1. t8_dem_sitios.csv  una fila por lugar: sitio, lat, lon, km y la matriz de cotas
+//      (200 × 200 celdas, metros, filas de norte a sur) en JSON.
 //   2. t8_perfiles_etopo.csv  perfiles del fondo oceánico (un punto cada 2 km):
 //      perfil, km, lat, lon, z (m).
 //
@@ -51,38 +49,31 @@ var SITIOS = [
   ['etna', 37.75, 15.00, 30]               // Etna (estratovolcán)
 ];
 
-var N = 240;           // celdas por lado
-var COLS = 6;
-var dem = ee.ImageCollection('COPERNICUS/DEM/GLO30').select('DEM').mosaic()
-  .setDefaultProjection('EPSG:4326', null, 30);
+var N = 200;           // celdas por lado
+var dem = ee.ImageCollection('COPERNICUS/DEM/GLO30').select('DEM').mosaic();
 
-// Cada lugar se remuestrea a una rejilla de N × N en grados (lado en km convertido a grados de latitud y longitud)
-// y se desplaza a su casilla del mosaico, de 0,01° de lado por celda en un sistema ficticio.
-var bandas = SITIOS.map(function (s, i) {
+// Cada lugar se remuestrea (bilineal) a una rejilla de N × N en grados y se lee entero con
+// sampleRectangle; la tabla lleva una fila por lugar con la matriz de cotas en JSON.
+var filas = ee.FeatureCollection(SITIOS.map(function (s) {
   var lat = s[1], lon = s[2], km = s[3];
   var dLat = km / 111.32, dLon = km / (111.32 * Math.cos(lat * Math.PI / 180));
   var res = [dLon / N, 0, lon - dLon / 2, 0, -dLat / N, lat + dLat / 2];
-  var img = dem.reduceResolution({reducer: ee.Reducer.mean(), maxPixels: 4096})
-    .reproject({crs: 'EPSG:4326', crsTransform: res});
-  // casilla del mosaico
-  var c = i % COLS, r = Math.floor(i / COLS);
-  var dest = [0.01, 0, c * N * 0.01, 0, -0.01, -r * N * 0.01];
-  var casilla = ee.Geometry.Rectangle([c * N * 0.01, -(r + 1) * N * 0.01, (c + 1) * N * 0.01, -r * N * 0.01], null, false);
-  return img.changeProj(ee.Projection('EPSG:4326', res), ee.Projection('EPSG:4326', dest)).clip(casilla).rename('z');
-});
-var mosaico = ee.ImageCollection(bandas).mosaic().unmask(-32768);
+  var img = dem.resample('bilinear').reproject({crs: 'EPSG:4326', crsTransform: res}).round().toInt16().rename('z');
+  // recuadro un poco hacia dentro, para no coger una fila de más por los bordes
+  var e = 0.25;
+  var rect = ee.Geometry.Rectangle([lon - dLon / 2 + e * dLon / N, lat - dLat / 2 + e * dLat / N,
+                                    lon + dLon / 2 - e * dLon / N, lat + dLat / 2 - e * dLat / N], null, false);
+  var z = ee.Array(img.sampleRectangle({region: rect, defaultValue: -32768}).get('z'));
+  return ee.Feature(null, {sitio: s[0], lat: lat, lon: lon, km: km, z: ee.String.encodeJSON(z.toList())});
+}));
 
-var filas = Math.ceil(SITIOS.length / COLS);
-Export.image.toDrive({
-  image: mosaico.round().toInt16(),
+Export.table.toDrive({
+  collection: filas,
   description: 't8_dem_sitios',
   folder: 'GEE_tema8',
   fileNamePrefix: 't8_dem_sitios',
-  region: ee.Geometry.Rectangle([0, -filas * N * 0.01, COLS * N * 0.01, 0], null, false),
-  crs: 'EPSG:4326',
-  crsTransform: [0.01, 0, 0, 0, -0.01, 0],
-  fileFormat: 'GeoTIFF',
-  maxPixels: 1e9
+  fileFormat: 'CSV',
+  selectors: ['sitio', 'lat', 'lon', 'km', 'z']
 });
 
 // ---------- perfiles de ETOPO1 ----------
