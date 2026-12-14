@@ -4,7 +4,7 @@ H.tab({
   init(el) {
     el.append(H.intro('Orógenos · 3.2', 'El relieve apalachense',
       'Es el relieve de los macizos antiguos plegados. Tras el plegamiento, una larga erosión arrasó la cordillera hasta dejar una <b>penillanura</b> que cortaba los pliegues. Al levantarse de nuevo el conjunto, los ríos se encajaron y la erosión diferencial vació las rocas blandas: las <b>cuarcitas</b> quedaron como crestas alargadas de altura parecida, separadas por surcos en <b>pizarras</b>.',
-      'Manual: apartado 3.2<br>Figs. 8.19 a 8.21<br>Ilustraciones propias'));
+      'Manual: apartado 3.2<br>Fig. 8.19<br>Ilustraciones propias'));
     el.append(H.fix('el relieve apalachense', [
       'La igualdad de altura de las crestas se explica tradicionalmente como el resto de una penillanura levantada, según el ciclo de Davis, que es la versión del manual. Hoy se sabe que no siempre hace falta: una erosión prolongada y equilibrada también tiende a igualar las cumbres de una misma roca (Hack, 1960). En las Villuercas y en los Montes de Toledo la superficie de erosión antigua sí está bien documentada.',
       'Los nombres en inglés <i>water gap</i> y <i>wind gap</i> se traducen como <b>garganta</b> o portillo (con río) y <b>garganta seca</b> o collado de viento (abandonada por el río).',
@@ -24,7 +24,7 @@ H.tab({
     /* fases 1 a 3: superficies sintéticas sobre la misma estructura */
     const synth = (fz, lf) => { const M = model(); const z = new Float32Array(NX * NY), L = []; for (let k = 0; k < z.length; k++) { const x = M.X(k % NX), y = M.Y(Math.floor(k / NX)); z[k] = fz(x, y, k); L.push(lf(x, y, z[k] - 0.5)); } return { M: { ...M, lith: lf }, F: { z, A: new Float32Array(z.length), L, rec: new Int32Array(z.length) } }; };
     const PH = [
-      ['Plegamiento', 'Los empujes orogénicos pliegan una serie de cuarcitas y pizarras. Se forma una cordillera con un relieve conforme: los anticlinales son montes.'],
+      ['Plegamiento', 'Los empujes orogénicos pliegan una serie de cuarcitas y pizarras. Se forma una cordillera con un relieve conforme: los anticlinales son monts.'],
       ['Arrasamiento', 'Durante decenas de millones de años la erosión desmantela la cordillera hasta dejar una penillanura, casi plana, que corta las capas plegadas sin respetar su estructura.'],
       ['Levantamiento', 'Un nuevo empuje, a menudo muy posterior, levanta la penillanura en bloque. Los ríos, rejuvenecidos, tienen de nuevo energía para encajarse.'],
       ['Erosión diferencial', ''],
@@ -47,7 +47,7 @@ H.tab({
       else cur = { M, F: T8.frameAt(M, S.f) };
       const { F } = cur; const zs = Array.from(F.z).sort((a, b) => a - b), pc = (q) => zs[Math.floor(q * (zs.length - 1))];
       const zc = pc(0.95), zv = pc(0.05);
-      rF.v.textContent = `${S.p + 1}. ${PH[S.p][0]}`; rC.v.textContent = `${H.f(zc)} m`; rV.v.textContent = `${H.f(zv)} m`; rR.v.textContent = `${H.f(zc - zv)} m`;
+      rF.v.textContent = `${S.p + 1}. ${PH[S.p][0]}`; rC.v.textContent = `${H.f(zc)} m`; rV.v.textContent = `${H.f(zv)} m`; rR.v.textContent = `${H.f(Math.round(zc) - Math.round(zv))} m`;
       /* gargantas: el río principal cruza una cresta de cuarcita */
       gaps = [];
       if (S.p === 3) {
@@ -83,7 +83,7 @@ H.tab({
       }
     });
     el.append(H.h('div', { class: 'card' }, H.h('h3', {}, 'Cuatro fases para un relieve apalachense (fig. 8.19)'),
-      H.h('p', { class: 'sub' }, 'Una serie de capas de cuarcita, duras, de 80 m de espesor, alternan con pizarras, blandas. Recorre las cuatro fases y, en la última, mueve el tiempo. El único desagüe está en el borde derecho, donde corre el río heredado de la penillanura.'),
+      H.h('p', { class: 'sub' }, 'Capas de cuarcita, duras, de 80 m de espesor, alternan con pizarras blandas. Recorre las cuatro fases y, en la última, mueve el tiempo. El único desagüe está en el borde derecho, donde corre el río heredado de la penillanura.'),
       segP, tsl, H.h('div', { style: { margin: '4px 0' } }, chkL, ' ', chkR),
       H.h('div', { class: 'viz framed', style: { marginTop: '6px' } }, cv), T8.legend(['cuarcita', 'pizarra']), desc, ro,
       H.h('p', { class: 'hint' }, 'Modelo simplificado. Exageración vertical × 2,2. Las cuatro fases tienen la misma escala de alturas, para que se vean el arrasamiento y el levantamiento.')));
@@ -94,7 +94,7 @@ H.tab({
     const cv2 = H.h('canvas', { role: 'img', 'aria-label': 'Mapa esquemático de una captura fluvial' });
     const S2 = { s: 0 };
     const ST = [
-      'Un río sobreimpuesto (A) cruza dos crestas de cuarcita por dos gargantas. Un afluente (B) se encaja deprisa en el surco de pizarras y retrocede hacia su cabecera.',
+      'Un río sobreimpuesto (A) cruza dos crestas de cuarcita por dos gargantas. Un afluente (B) se encaja deprisa en el surco de pizarras y su cabecera retrocede por erosión remontante.',
       'La cabecera de B llega hasta A por el surco blando: es la captura. El codo de captura marca el punto en que el río A cambia de dirección.',
       'Aguas abajo del codo, la segunda garganta se queda sin río: es una garganta seca o collado de viento. El tramo de A que queda aguas abajo es un río decapitado, demasiado pequeño para su valle.',
     ];
@@ -129,11 +129,11 @@ H.tab({
     el.append(c2);
 
     el.append(T8.realCard(['villuercas', 'apalaches'], 'Relieves apalachenses reales'));
-    el.append(H.html(`<div class="card"><h3>En la península Ibérica</h3><p>El relieve apalachense es propio del <b>Macizo Ibérico</b>, plegado en la orogenia varisca (hace unos 300 millones de años), arrasado después y levantado de nuevo en la orogenia alpina. Las crestas suelen ser de <b>cuarcita armoricana</b> (Ordovícico): Villuercas, Montes de Toledo, Sierra de San Pedro, sierras de Sierra Morena, el Bierzo y los relieves de cuarcita de los Montes de León.</p></div>`));
+    el.append(H.html(`<div class="card"><h3>En la península Ibérica</h3><p>El relieve apalachense es propio del <b>Macizo Ibérico</b>, plegado en la orogenia varisca (hace unos 300 millones de años), arrasado después y levantado de nuevo en la orogenia alpina. Las crestas suelen ser de <b>cuarcita armoricana</b> (Ordovícico): Villuercas, Montes de Toledo, Sierra de San Pedro, sierras de Sierra Morena, la sierra do Courel y las sierras que rodean el Bierzo.</p></div>`));
     el.append(H.selfCheck([
-      { q: '¿Qué hace falta para que se forme un relieve apalachense?', opts: ['Pliegues arrasados por una penillanura que luego se levanta', 'Capas horizontales de distinta dureza sin deformar', 'Una colada de lava que cubre un valle', 'Una falla normal con un escarpe reciente'], a: 0, ex: ' Después, la erosión diferencial vacía las rocas blandas.' },
+      { q: '¿Qué hace falta para que se forme un relieve apalachense?', opts: ['Pliegues arrasados por una penillanura que luego se levanta', 'Capas horizontales de distinta dureza que nunca se deformaron', 'Una colada de lava que cubre un valle y lo fosiliza', 'Una falla normal reciente con un escarpe muy nítido'], a: 0, ex: ' Después, la erosión diferencial vacía las rocas blandas.' },
       { q: 'En un relieve apalachense, las crestas son de…', opts: ['Rocas duras, como la cuarcita', 'Rocas blandas, como la pizarra', 'Cualquier roca: dependen de la estructura', 'Sedimentos recientes del río'], a: 0, ex: ' Las pizarras, blandas, forman los surcos.' },
-      { q: '¿Por qué las crestas tienen una altura parecida?', opts: ['Porque son restos de una misma superficie de erosión', 'Porque todas son charnelas de anticlinales', 'Porque los pliegues tenían la misma amplitud', 'Porque se formaron al mismo tiempo por volcanismo'], a: 0, ex: ' Es la concordancia de cimas, la huella de la penillanura.' },
+      { q: 'Según la explicación clásica, ¿por qué las crestas tienen una altura parecida?', opts: ['Porque son restos de una misma superficie de erosión', 'Porque todas son charnelas de anticlinales', 'Porque los pliegues tenían la misma amplitud', 'Porque se formaron al mismo tiempo por volcanismo'], a: 0, ex: ' Es la concordancia de cimas, la huella de la penillanura.' },
       { q: 'Una garganta seca es…', opts: ['Un paso por una cresta que ha perdido su río por una captura', 'Un valle excavado por el viento en el desierto', 'Una garganta excavada en caliza, sin agua por el karst', 'Un surco de pizarras en el que no corre ningún río'], a: 0, ex: ' En inglés, wind gap.' },
       { q: 'El río que cruza las crestas por gargantas es…', opts: ['Sobreimpuesto: heredado de la penillanura', 'Antecedente: anterior al plegamiento', 'Subsecuente: adaptado a las rocas blandas', 'Obsecuente: contrario al buzamiento de las capas'], a: 0, ex: ' Se instaló sobre la penillanura, que ocultaba la estructura.' },
     ]));

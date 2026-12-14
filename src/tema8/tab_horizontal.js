@@ -5,7 +5,7 @@ H.tab({
     el.append(H.intro('Cuencas sedimentarias · 2.1', 'Páramos, mesas y cerros testigo: el relieve aclinal',
       'En el centro de las cuencas sedimentarias los estratos siguen casi horizontales. No hay tectónica que los deforme: el relieve nace de la <b>erosión diferencial</b>, que vacía las rocas blandas y respeta las duras. Erosiona una serie horizontal y mira cómo una superficie estructural se trocea en páramos, mesas, cerros testigo y antecerros.',
       'Manual: apartado 2.1<br>Figs. 8.4 a 8.7b<br>Ilustraciones propias'));
-    el.append(H.info('<b>El tamaño da el nombre.</b> Superficie estructural, páramo, mesa, muela, cerro testigo y antecerro son la misma forma (una capa dura que protege a las blandas de debajo) a distinta escala y en distinta fase de desmantelamiento. «Páramo» (Castilla y León), «alcarria» (Guadalajara) y «muela» (Aragón, Valencia) son nombres populares que la Geomorfología ha adoptado.'));
+    el.append(H.info('<b>El tamaño da el nombre.</b> Superficie estructural, páramo, mesa, muela, cerro testigo y antecerro son fases de una misma forma, la capa dura que protege a las blandas de debajo, a distinta escala y en distinta fase de desmantelamiento; el antecerro ya ha perdido la capa dura. «Páramo» (Castilla y León), «alcarria» (Guadalajara) y «muela» (Aragón, Valencia) son nombres populares que la Geomorfología ha adoptado.'));
 
     /* ---------- 1. bloque diagrama con el modelo de erosión ---------- */
     const card = H.h('div', { class: 'card' });
@@ -31,7 +31,7 @@ H.tab({
     const chkR = H.h('label', { class: 'chk' }, H.h('input', { type: 'checkbox', checked: true, onchange: (e) => { S.rios = e.target.checked; blk.redraw(); } }), 'Ríos');
     const chkN = H.h('label', { class: 'chk' }, H.h('input', { type: 'checkbox', checked: true, onchange: (e) => { S.nombres = e.target.checked; blk.redraw(); } }), 'Nombres de las formas');
     const ro = H.h('div', { class: 'readouts' });
-    const r1 = H.ro('Páramo o superficie estructural (más de 10 km²)'), r2 = H.ro('Mesas y muelas (1-10 km²)'), r3 = H.ro('Cerros testigo (menos de 1 km²)'), r4 = H.ro('Antecerros (sin capa dura)'), r5 = H.ro('Encajamiento del río principal', 'wide');
+    const r1 = H.ro('Páramo o superficie estructural (más de 10 km², umbral orientativo)'), r2 = H.ro('Mesas y muelas (1-10 km², orientativo)'), r3 = H.ro('Cerros testigo (menos de 1 km², orientativo)'), r4 = H.ro('Antecerros (sin capa dura)'), r5 = H.ro('Encajamiento del río principal', 'wide');
     ro.append(r1, r2, r3, r4, r5);
     const desc = H.h('p', { class: 'small', 'aria-live': 'polite' });
     let forms = [];
@@ -155,7 +155,7 @@ H.tab({
 
     el.append(H.selfCheck([
       { q: '¿Qué origina el relieve en una estructura horizontal?', opts: ['La erosión diferencial de rocas de distinta dureza', 'Los pliegues formados por una compresión lateral', 'Las fallas que separan bloques levantados y hundidos', 'Las erupciones volcánicas y sus coladas'], a: 0, ex: ' Las capas no están deformadas: el relieve sale del contraste de resistencia entre las rocas.' },
-      { q: 'En un valle en cornisa, la cornisa está labrada en…', opts: ['La roca dura del techo de la serie', 'La roca blanda de la base de la serie', 'Los derrubios caídos al pie', 'Los aluviones del fondo del valle'], a: 0, ex: ' La cornisa es la parte alta y abrupta, en roca dura; el talud, más suave, en roca blanda.' },
+      { q: 'En un valle en cornisa, la cornisa está labrada en…', opts: ['La capa dura que corona la ladera', 'La roca blanda de la base de la serie', 'Los derrubios caídos al pie', 'Los aluviones del fondo del valle'], a: 0, ex: ' La cornisa es la parte alta y abrupta, en roca dura; el talud, más suave, en roca blanda.' },
       { q: '¿Qué diferencia un cerro testigo de un antecerro?', opts: ['El cerro testigo conserva la capa dura en su cima', 'El antecerro es siempre más alto que el cerro testigo', 'El cerro testigo es de origen volcánico', 'No hay diferencia: son sinónimos'], a: 0, ex: ' El antecerro ha perdido la capa protectora y se rebaja deprisa.' },
       { q: 'Según el manual, ¿qué permite distinguir entre páramo, mesa, muela y cerro testigo?', opts: ['Su tamaño', 'El tipo de roca de su cima', 'La edad de sus estratos', 'Su altitud absoluta'], a: 0, ex: ' Son la misma forma a escalas distintas.' },
       { q: 'Una superficie estructural derivada es la que…', opts: ['Queda al descubierto al erosionarse las capas que la cubrían', 'Se formó al depositarse la última capa de la serie', 'Corta los estratos con cualquier inclinación', 'Se forma por la acumulación de lavas'], a: 0, ex: ' La primitiva es el techo original de la serie, que nunca estuvo cubierto.' },

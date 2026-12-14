@@ -3,15 +3,16 @@ H.tab({
   id: 'volcanico', nav: 'Volcánico', title: 'Los relieves volcánicos',
   init(el) {
     el.append(H.intro('Volcanes · 3.4', 'Los relieves en estructuras volcánicas',
-      'El volcanismo construye relieve muy deprisa: edificios, coladas y calderas. Su forma depende sobre todo de la <b>viscosidad</b> del magma (su contenido en sílice) y de los <b>gases</b> que lleva. Después, la erosión diferencial desmonta los materiales blandos y deja en resalte los duros: necks, diques y coladas colgadas.',
+      'El volcanismo construye relieve muy deprisa: edificios, coladas y calderas. Su forma depende sobre todo de la <b>viscosidad</b> del magma (su contenido en sílice y su temperatura) y de los <b>gases</b> que lleva. Después, la erosión diferencial desmonta los materiales blandos y deja en resalte los duros: necks, diques y coladas colgadas.',
       'Manual: apartado 3.4<br>Figs. 8.27 a 8.33<br>Ilustraciones propias'));
     el.append(H.fix('los relieves volcánicos', [
-      '<b>Hawaiano, estromboliano, vulcaniano y peleano son estilos de erupción</b>, no tipos de edificio, y un mismo volcán pasa por varios. El manual asocia el estromboliano al estratovolcán y el vulcaniano al cono de cenizas; es más bien al revés: las explosiones estrombolianas levantan <b>conos de escorias</b> (Tajogaite, Croscat) y las vulcanianas son propias de <b>estratovolcanes</b> de magma viscoso (Sakurajima). Falta además el estilo <b>pliniano</b>, el más explosivo (Vesubio en el año 79, Pinatubo en 1991).',
-      'Los <b>domos de lava</b> no salen de erupciones tranquilas de lava fluida: son de lava muy viscosa (dacitas y riolitas) y suelen acompañarse de nubes ardientes. Las lavas fluidas forman <b>volcanes en escudo</b>.',
+      '<b>Hawaiano, estromboliano, vulcaniano y peleano son estilos de erupción</b>, no tipos de edificio, y un mismo volcán pasa por varios. El manual asocia el estromboliano al estratovolcán y el vulcaniano al cono de cenizas; es más bien al revés: las explosiones estrombolianas suelen levantar <b>conos de escorias</b> (Tajogaite, Croscat), aunque el propio Estrómboli es un estratovolcán, y las vulcanianas son propias de <b>estratovolcanes</b> de magma viscoso (Sakurajima). Falta además el estilo <b>pliniano</b>, el más explosivo (Vesubio en el año 79, Pinatubo en 1991).',
+      'Los <b>domos de lava</b> no salen de erupciones tranquilas de lava fluida: son de lava muy viscosa (andesitas, dacitas y riolitas) y suelen acompañarse de nubes ardientes. Las lavas fluidas forman <b>volcanes en escudo</b>.',
       'Sobre las <b>calderas</b>, el manual dice que no se sabe cómo se forman. Hoy está bien establecido que la mayoría se forma por <b>hundimiento</b> del techo de la cámara magmática al vaciarse; se observó, por ejemplo, en el Pinatubo (1991) y en el Kīlauea (2018).',
       'Que las riolitas sean «mucho más duras que los basaltos» no se cumple en general: buena parte del volcanismo riolítico produce tobas e ignimbritas, fáciles de erosionar. Las coladas basálticas, compactas, son las que suelen quedar en resalte como mesas.',
-      'Toda la corteza oceánica es de origen volcánico, y cubre cerca del 60 % de la superficie de la Tierra; el manual da un 70 % «de los fondos marinos». La distribución de los volcanes y su relación con las placas está en el tema 7: ' + T8.link7('bordes', 'Tema 7a · Bordes de placa', 'a') + '.',
+      'La corteza oceánica, de origen magmático (basaltos y gabros), forma más del 80 % de los fondos marinos y cerca del 60 % de la superficie de la Tierra; el manual da un 70 % «de los fondos marinos».',
     ]));
+    el.append(H.html(`<p class="small">La distribución de los volcanes y su relación con las placas está en el tema 7: ${T8.link7('bordes', 'Tema 7a · Bordes de placa', 'a')}.</p>`));
 
     /* ---------- 1. constructor de volcanes ---------- */
     const S = { si: 50, g: 30 };
@@ -23,7 +24,7 @@ H.tab({
       return { k, roca, v, g };
     };
     const TY = {
-      haw: { n: 'Hawaiano', ed: 'Volcán en escudo', iev: '0–1', sl: 6, h: 0.28, txt: 'Lava basáltica muy fluida que sale tranquila, en fuentes y ríos de lava, por cráteres y fisuras. Las coladas se apilan en un edificio enorme y de pendientes suaves.', ej: 'Mauna Loa y Kīlauea (Hawái), Islandia, buena parte de La Palma y El Hierro.' },
+      haw: { n: 'Hawaiano', ed: 'Volcán en escudo', iev: '0–1', sl: 6, h: 0.28, txt: 'Lava basáltica muy fluida que sale tranquila, en fuentes y ríos de lava, por cráteres y fisuras. Las coladas se apilan en un edificio enorme y de pendientes suaves.', ej: 'Mauna Loa y Kīlauea (Hawái), Islandia y los grandes edificios en escudo de La Palma y El Hierro (aunque sus erupciones recientes han sido estrombolianas).' },
       est: { n: 'Estromboliano', ed: 'Cono de escorias', iev: '1–2', sl: 31, h: 0.42, txt: 'Explosiones rítmicas que lanzan bombas, lapilli y escorias a decenas o cientos de metros. Los piroclastos caen cerca de la boca y forman un cono de laderas en ángulo de reposo (unos 30°), con coladas que salen por la base.', ej: 'Stromboli (Italia), Tajogaite (La Palma, 2021), Croscat (Garrotxa), Etna.' },
       vul: { n: 'Vulcaniano', ed: 'Estratovolcán', iev: '2–4', sl: 28, h: 0.75, txt: 'Explosiones violentas y cortas: el magma viscoso tapona la chimenea, la presión de los gases crece y la revienta. Lanzan bloques y nubes de ceniza de varios kilómetros. Alternan capas de piroclastos y coladas: un cono compuesto.', ej: 'Vulcano (islas Eolias), Sakurajima (Japón), Colima (México).' },
       pel: { n: 'Peleano', ed: 'Domo de lava', iev: '1–4', sl: 38, h: 0.32, txt: 'Lava tan viscosa que apenas fluye: se acumula sobre la boca en un domo o una aguja. Cuando el domo se desploma o explota lateralmente, se producen nubes ardientes (coladas piroclásticas) que bajan a más de 100 km/h.', ej: 'Montagne Pelée (Martinica, 1902), Soufrière Hills (Montserrat), Unzen (Japón).' },
@@ -92,7 +93,7 @@ H.tab({
       H.h('div', { class: 'grid2 even' }, sSi, sG),
       H.h('style', {}, '.volgrid{display:grid;gap:12px;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);margin-top:6px}@media (max-width:700px){.volgrid{grid-template-columns:1fr}}'), H.h('div', { class: 'volgrid' }, H.h('div', { class: 'viz framed' }, cvD), H.h('div', { class: 'viz framed' }, cvE)),
       dsc, ro,
-      H.h('p', { class: 'hint' }, 'Esquema orientativo: en la naturaleza los límites no son netos y un mismo volcán cambia de estilo a lo largo de una erupción. El IEV va de 0 a 8; cada punto multiplica por diez el volumen emitido.')));
+      H.h('p', { class: 'hint' }, 'Esquema orientativo: en la naturaleza los límites no son netos y un mismo volcán cambia de estilo a lo largo de una erupción. El IEV va de 0 a 8 y mide sobre todo el volumen de piroclastos; a partir de 2, cada punto lo multiplica por diez.')));
     setTimeout(upd, 20);
 
     /* ---------- 2. partes de un volcán ---------- */
@@ -100,7 +101,7 @@ H.tab({
       ['camara', 'Cámara magmática', 'Depósito de magma bajo el volcán, a varios kilómetros de profundidad.'],
       ['chimenea', 'Chimenea', 'Conducto por el que sube el magma hasta el cráter.'],
       ['crater', 'Cráter', 'Boca, en forma de embudo, por la que sale el material. Es pequeño comparado con una caldera.'],
-      ['caldera', 'Caldera', 'Gran depresión de kilómetros de diámetro, rodeada por un escarpe, que se forma por hundimiento al vaciarse la cámara magmática (Las Cañadas del Teide). En el corte, la línea de trazos marca la parte de la cima que se hundiría.'],
+      ['caldera', 'Caldera', 'Gran depresión de kilómetros de diámetro, rodeada por un escarpe, que se forma por hundimiento al vaciarse la cámara magmática (Crater Lake, en EE. UU.; en Las Cañadas del Teide se discute si intervinieron también grandes deslizamientos). En el corte, la línea de trazos marca la parte de la cima que se hundiría.'],
       ['adventicio', 'Cono adventicio', 'Cono secundario en la ladera, alimentado por una rama de la chimenea.'],
       ['colada', 'Colada', 'Lava que sale del cráter o de una fisura y corre ladera abajo.'],
       ['dique', 'Dique', 'Fisura rellena de magma que corta las capas. Si la erosión lo exhuma, forma una muralla.'],
@@ -137,8 +138,9 @@ H.tab({
     /* ---------- 3. coladas ---------- */
     el.append(H.html(`<div class="card"><h3>Las coladas (fig. 8.32)</h3><div style="overflow-x:auto"><table class="t"><thead><tr><th style="width:24%">Forma</th><th>Cómo se forma</th></tr></thead><tbody>
       <tr><td><b>Colada cordada</b> (<i>pahoehoe</i>)</td><td>Lava fluida y caliente: la piel se enfría mientras el interior sigue corriendo y se arruga en cuerdas, estiradas en el sentido del movimiento.</td></tr>
-      <tr><td><b>Colada en bloques</b> (<i>aa</i>, malpaís)</td><td>Lava más fría o más lenta: la costra rígida se rompe en bloques, pináculos y agujas. En Canarias se llama malpaís; en Auvernia, <i>cheire</i>.</td></tr>
-      <tr><td><b>Lavas almohadilladas</b></td><td>Lava que sale bajo el agua y se enfría en forma de almohadas. Son la roca más abundante del fondo oceánico.</td></tr>
+      <tr><td><b>Colada escoriácea</b> (<i>aa</i>, malpaís)</td><td>Lava más fría o más lenta: la costra se rompe en fragmentos escoriáceos, ásperos y espinosos. En Canarias se llama malpaís; en Auvernia, <i>cheire</i>.</td></tr>
+      <tr><td><b>Colada en bloques</b></td><td>Lava más viscosa (andesitas, dacitas): se rompe en grandes bloques de caras lisas, con pináculos y agujas.</td></tr>
+      <tr><td><b>Lavas almohadilladas</b></td><td>Lava que sale bajo el agua y se enfría en forma de almohadas. Forman buena parte de la capa superior de la corteza oceánica.</td></tr>
       <tr><td><b>Disyunción columnar</b></td><td>Al enfriarse, la colada se contrae y se rompe en prismas, normalmente hexagonales y perpendiculares a la superficie de enfriamiento: «tubos de órgano» (Los Órganos, La Gomera; Punta Baja, Cabo de Gata).</td></tr>
       <tr><td><b>Trapps</b></td><td>Apilamiento de coladas fluidas sobre áreas enormes: mesetas escalonadas como el Decán (India).</td></tr>
       <tr><td><b>Tubo volcánico</b></td><td>Galería que deja una colada cuyo interior sigue fluyendo bajo la costra ya sólida (Cueva de los Verdes, Lanzarote).</td></tr>
@@ -191,7 +193,7 @@ H.tab({
     el.append(H.h('div', { class: 'card' }, H.h('h3', {}, 'Formas de excavación: la erosión de un volcán (fig. 8.33)'),
       H.h('p', { class: 'sub' }, 'Cuando el volcanismo se apaga, la erosión diferencial actúa sobre una mezcla de materiales muy duros (lavas) y muy blandos (cenizas, sedimentos). Mueve la erosión.'),
       s4, H.h('div', { class: 'viz framed', style: { marginTop: '6px' } }, cv4), T8.legend(['basalto', 'ceniza', 'marga', 'zocalo']), t4,
-      H.html('<p class="small">Las intrusiones exhumadas reciben nombres de geología: los <b>sills</b> forman cornisas a lo largo de las laderas; los <b>lacolitos</b>, cúpulas rodeadas de cuestas en la cobertera; los <b>diques</b>, murallas (rectos) o <i>ring-dykes</i> (circulares).</p>')));
+      H.html('<p class="small">Las intrusiones exhumadas se nombran con los términos de la geología: los <b>sills</b> forman cornisas a lo largo de las laderas; los <b>lacolitos</b>, cúpulas rodeadas de cuestas en la cobertera; los <b>diques</b>, murallas (rectos) o <i>ring-dykes</i> (circulares).</p>')));
 
     /* ---------- 5. mapa de volcanes por tipo de edificio ---------- */
     const VT = { E: ['Estratovolcanes', '#6b4f8f', 'tri'], S: ['Volcanes en escudo', '#b4531d', 'semi'], C: ['Calderas', '#1f6f8b', 'ring'], D: ['Domos de lava', '#3d6b8f', 'sq'], P: ['Conos piroclásticos y maares', '#a33b3b', 'tri2'], F: ['Fisuras', '#7a5c1f', 'bar'], K: ['Campos volcánicos', '#2f5d43', 'star'] };
@@ -218,7 +220,7 @@ H.tab({
     }
     const tot = VOLC8.length;
     el.append(H.h('div', { class: 'card' }, H.h('h3', {}, 'Los volcanes del mundo según su edificio'),
-      H.h('p', { class: 'sub' }, `Los ${H.f(tot)} volcanes con erupciones en los últimos 12 000 años (Holoceno) del catálogo del Global Volcanism Program, según su edificio principal. Pasa el puntero por encima para ver el nombre.`),
+      H.h('p', { class: 'sub' }, `Los ${H.f(tot)} volcanes con erupciones en el Holoceno (los últimos 11 700 años) del catálogo del Global Volcanism Program, según su edificio principal. Pasa el puntero por encima para ver el nombre.`),
       leg, H.h('div', { class: 'viz framed', style: { marginTop: '6px' } }, cvM),
       H.html(`<p class="small">Los <b>estratovolcanes</b> (${H.f(Math.round((cnt.E || 0) / tot * 100))} %) dominan y se alinean en los arcos de las zonas de subducción, sobre todo en el cinturón circumpacífico. Los <b>volcanes en escudo</b> abundan en los puntos calientes y las dorsales (Hawái, Islandia, Galápagos). Los <b>campos volcánicos</b> de pequeños conos, como la Garrotxa o el Campo de Calatrava, son propios del interior de las placas y de zonas de rift.</p>
         <p class="hint">Datos: Global Volcanism Program, <i>Volcanoes of the World</i>, Smithsonian Institution (capa de volcanes del Holoceno, descargada en diciembre de 2026).</p>`)));
@@ -229,8 +231,8 @@ H.tab({
       { q: 'Un magma con mucha sílice y muchos gases produce…', opts: ['Erupciones muy explosivas, como las plinianas', 'Coladas fluidas que forman volcanes en escudo', 'Fuentes de lava tranquilas, como en Hawái', 'Lavas almohadilladas bajo el mar'], a: 0, ex: ' La viscosidad impide que los gases escapen hasta que revientan.' },
       { q: '¿Qué edificio forman las erupciones de lava basáltica muy fluida?', opts: ['Un volcán en escudo de pendientes suaves', 'Un domo de lava de laderas muy fuertes', 'Un cono de cenizas de unos 30°', 'Una caldera de hundimiento sin cono'], a: 0, ex: ' Como el Mauna Loa o buena parte de El Hierro.' },
       { q: 'Una caldera se forma sobre todo…', opts: ['Por hundimiento al vaciarse la cámara magmática', 'Por la erosión de los ríos en el cráter', 'Por el choque de un meteorito', 'Por la acumulación de lava en la cima'], a: 0, ex: ' Tiene kilómetros de diámetro, mucho más que un cráter.' },
-      { q: 'Un neck es…', opts: ['La lava solidificada de una chimenea, exhumada por la erosión', 'Una colada que ha quedado colgada sobre un valle', 'Una lámina de magma entre dos capas', 'Un cono secundario que se abre en la ladera del volcán'], a: 0, ex: ' Como Roque Cano (La Gomera) o Ship Rock (EE. UU.).' },
-      { q: 'Una colada que hoy forma una mesa por encima de los valles indica…', opts: ['Una inversión del relieve: corría por un valle de rocas blandas', 'Que la colada salió en la cima de una meseta ya existente', 'Que la lava era muy viscosa y no pudo correr', 'Que el volcán sigue activo y emite lava nueva'], a: 0, ex: ' La erosión rebajó lo blando y la colada, dura, quedó en alto.' },
+      { q: 'Un neck es…', opts: ['La lava solidificada de una chimenea, exhumada por la erosión', 'Una colada que ha quedado colgada sobre un valle antiguo', 'Una lámina de magma metida entre dos capas de sedimentos', 'Un cono secundario que se abre en la ladera del volcán'], a: 0, ex: ' Como Roque Cano (La Gomera) o Ship Rock (EE. UU.).' },
+      { q: 'Una colada que hoy forma una mesa por encima de los valles indica…', opts: ['Una inversión del relieve', 'Que la lava se acumuló en una caldera', 'Que la lava era muy viscosa', 'Que el volcán sigue activo'], a: 0, ex: ' La colada corría por un valle de rocas blandas; la erosión rebajó lo blando y la colada, dura, quedó en alto.' },
     ]));
   },
 });

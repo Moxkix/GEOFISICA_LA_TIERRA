@@ -2,11 +2,11 @@
 H.CORRECCIONES = [
   ['Cañones y arrecifes (1.1.1)', 'Son «accidentes muy característicos» de los bordes de tipo pacífico', 'Hay cañones submarinos en todos los márgenes (Capbreton, Hudson). Los arrecifes dependen del clima: la Gran Barrera está en un margen pasivo', 'unidades'],
   ['Bordes de tipo pacífico (1.1.1)', 'Siempre con arco insular y cuenca marginal', 'También hay márgenes activos de tipo andino, con la cordillera y los volcanes sobre el continente (Chile, Perú)', 'unidades'],
-  ['Dorsales (1.1.3)', 'Una cadena continua de unos 60 000 km', 'Unos 65 000 km', 'unidades'],
-  ['Cratones (1.2.1)', 'Rocas de más de 2000 millones de años', 'Los cratones arcaicos superan los 2500 millones de años, el final del Arcaico', 'unidades'],
+  ['Dorsales (1.1.3)', 'Una cadena continua de unos 60 000 km', 'Precisión: hoy se suelen dar unos 65 000 km', 'unidades'],
+  ['Cratones (1.2.1)', 'Rocas de más de 2000 millones de años', 'Precisión: los núcleos arcaicos superan los 2500 millones de años, el final del Arcaico', 'unidades'],
   ['Volcanes (1.2.4)', '«Coladas basálticas» que ascienden en los puntos calientes «empujando a la corteza»', 'Asciende magma; la colada es la lava en superficie. La mayoría de los volcanes está en los límites de placa, no en puntos calientes', 'unidades'],
   ['Hog-back (2.2)', 'Cuesta de 2° a 20°, cresta de más de 20°, hog-back cerca de 90°', 'Son los límites del manual; otros autores llaman hog-back a cualquier cresta de más de 30°-45° y «barra» a la capa casi vertical', 'cuestas'],
-  ['Antecedencia (3.1.4)', 'La red discordante por antecedencia «es muy poco frecuente»', 'Es habitual en las cordilleras activas (el Arun o el Indo atraviesan el Himalaya)', 'plegado'],
+  ['Antecedencia (3.1.4)', 'La red discordante por antecedencia «es muy poco frecuente»', 'Es frecuente en las cordilleras activas (por ejemplo, el Arun, que atraviesa el Himalaya), aunque cada caso se discute', 'plegado'],
   ['Concordancia de cimas (3.2)', 'Resto de una penillanura levantada', 'Es la explicación clásica (Davis); una erosión prolongada y equilibrada también iguala las cumbres (Hack, 1960)', 'apalachense'],
   ['Rift valley (3.3)', 'Trinchera de las fallas de desgarre', 'Fosa de extensión limitada por fallas normales (Rift de África oriental, fosa del Rin)', 'fallado'],
   ['Red concordante (3.3.4)', 'Los escarpes que delimitan el valle «conforman el horst»', 'Son los escarpes de la fosa (graben); los horsts quedan a los lados', 'fallado'],
@@ -15,14 +15,14 @@ H.CORRECCIONES = [
   ['Domos de lava (3.4.2)', 'Se forman en erupciones tranquilas, como los escudos', 'Son de lava muy viscosa y suelen acompañarse de nubes ardientes; la lava fluida forma escudos', 'volcanico'],
   ['Calderas (3.4.2)', 'No se conoce cómo se forman', 'Por hundimiento del techo de la cámara magmática al vaciarse (observado en el Pinatubo, 1991, y el Kīlauea, 2018)', 'volcanico'],
   ['Riolitas (3.4.5)', '«Mucho más duras que los basaltos»', 'Buena parte del volcanismo riolítico da tobas e ignimbritas blandas; las coladas basálticas son las que suelen quedar en resalte', 'volcanico'],
-  ['Fondos oceánicos (3.4)', 'Las estructuras volcánicas ocupan «casi el 70 % de los fondos marinos»', 'Toda la corteza oceánica es volcánica: cerca del 60 % de la superficie terrestre', 'volcanico'],
+  ['Fondos oceánicos (3.4)', 'Las estructuras volcánicas ocupan «casi el 70 % de los fondos marinos»', 'La corteza oceánica, de origen magmático (basaltos y gabros), forma más del 80 % de los fondos marinos y cerca del 60 % de la superficie terrestre', 'volcanico'],
 ];
 
 H.tab({
   id: 'inicio', nav: 'Inicio', title: 'Inicio',
   init(el) {
     el.append(H.intro('Diagrama conceptual del tema', 'Los relieves estructurales (Tema 8)',
-      'Interactivos organizados según el diagrama conceptual del tema: las grandes unidades de la corteza, los relieves de las cuencas sedimentarias, los de los orógenos y los volcánicos. Los bloques diagrama se erosionan ante tus ojos con un modelo de evolución del relieve, y hay ejemplos de toda España y, en especial, del País Vasco y Navarra.',
+      'Interactivos organizados según el diagrama conceptual del tema: las grandes unidades de la corteza, los relieves de las cuencas sedimentarias, los de los orógenos y los volcánicos. Los bloques diagrama se erosionan con un modelo de evolución del relieve, y hay ejemplos de toda España y, en especial, de Navarra y Álava.',
       'Geografía General I<br>UNED · Tema 8<br>Material de tutoría'));
 
     /* ---------- diagrama conceptual ---------- */
@@ -60,7 +60,7 @@ H.tab({
     const upd = () => {
       const p = H.place; let h = `<p style="font-family:var(--serif);font-size:1.2rem;margin:.2em 0">${H.placeLabel()}</p><div class="readouts">`;
       const pv = PROV8.find((q) => ins(p.lat, p.lon, q[3]));
-      h += `<div class="ro wide hl"><div class="k">Gran unidad estructural</div><div class="v">${pv ? `${CLN[pv[0]][0].toUpperCase() + CLN[pv[0]].slice(1)} <small>· ${pv[1]}</small>` : 'Sin dato a esta escala'}</div></div>`;
+      h += `<div class="ro wide hl"><div class="k">Gran unidad (mapa mundial, escala gruesa)</div><div class="v">${pv ? `${CLN[pv[0]][0].toUpperCase() + CLN[pv[0]].slice(1)} <small>· provincia «${pv[1]}» de Hasterok</small>` : 'Sin dato a esta escala'}</div></div>`;
       for (const [k, cats] of [['Relieves de cuenca sedimentaria', ['hor', 'cue']], ['Relieves de orógeno', ['ple', 'apa', 'fal']], ['Relieve volcánico', ['vol']]]) {
         const [d, x] = T8.SITES.filter((q) => cats.includes(q[3])).map((q) => [H.haversine(p.lat, p.lon, q[1], q[2]), q]).sort((a, b) => a[0] - b[0])[0];
         h += `<div class="ro wide"><div class="k">${k}: lo más cercano</div><div class="v">${x[0]} <small>· a ${H.f(d, 0)} km · ${T8.CAT[x[3]][0].toLowerCase()}</small></div></div>`;
@@ -88,7 +88,7 @@ H.tab({
     for (const [id, i, t, d] of items) toc.append(H.html(`<a href="#${id}"><span class="i" aria-hidden="true">${i}</span><span><b>${t}</b><br><span class="d">${d}</span></span></a>`));
     el.append(cmap, H.h('div', { class: 'hero' }, card, toc));
 
-    el.append(H.html(`<div class="card"><h3>Cómo funcionan los bloques diagrama</h3><p>Los bloques de las pestañas de relieve no son dibujos fijos: un pequeño <b>modelo de evolución del relieve</b> calcula, paso a paso, cómo se encajan los ríos (más deprisa donde reciben más agua y donde la roca es blanda) y cómo retroceden las laderas (más deprisa en las rocas blandas). Las formas, cornisas, combes o crestas, salen solas de la estructura y de la erosión diferencial. Es una simplificación: el tiempo y las alturas son orientativos.</p></div>`));
+    el.append(H.html(`<div class="card"><h3>Cómo funcionan los bloques diagrama</h3><p>Los bloques de las pestañas de relieve no son dibujos fijos: un pequeño <b>modelo de evolución del relieve</b> calcula, paso a paso, cómo se encajan los ríos (más deprisa donde reciben más agua y donde la roca es blanda) y cómo retroceden las laderas (más deprisa en las rocas blandas). Las formas (cornisas, combes o crestas) salen solas de la estructura y de la erosión diferencial. Es una simplificación: el tiempo y las alturas son orientativos.</p></div>`));
 
     const tbl = H.h('div', { class: 'card' });
     tbl.innerHTML = `<h3>Correcciones respecto al manual</h3>
@@ -98,7 +98,7 @@ H.tab({
       </tbody></table></div>`;
     el.append(tbl);
 
-    const src = ['provincias geológicas: Hasterok y otros (2022), Earth-Science Reviews 231, 104069 (CC BY 4.0)', 'volcanes: Global Volcanism Program, Volcanoes of the World, Smithsonian Institution', 'relieve real: Copernicus DEM GLO-30 y NOAA ETOPO, a través de Google Earth Engine', 'modelo de erosión: ley de incisión fluvial (stream power) resuelta como en Braun y Willett (2013), con difusión de laderas', 'figuras del manual (R. Coque, «Geomorfología») redibujadas'];
+    const src = ['provincias geológicas: Hasterok y otros (2022), Earth-Science Reviews 231, 104069 (CC BY 4.0)', 'volcanes: Global Volcanism Program, Volcanoes of the World, Smithsonian Institution', 'relieve real: Copernicus DEM GLO-30 y NOAA ETOPO, a través de Google Earth Engine', 'modelo de erosión: ley de incisión fluvial (stream power) resuelta como en Braun y Willett (2013), con difusión de laderas', 'figuras del manual redibujadas (algunas tomadas de R. Coque, «Geomorfología»)'];
     el.append(H.html(`<footer>Material de apoyo a la tutoría de Geografía General I (Geografía Física), Grado en Geografía e Historia, UNED. Todas las ilustraciones son propias y están generadas por el programa. Referencias: ${src.join('; ')}. Funciona sin conexión salvo la geolocalización.</footer>`));
   },
 });

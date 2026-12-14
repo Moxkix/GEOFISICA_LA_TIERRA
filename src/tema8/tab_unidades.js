@@ -9,10 +9,11 @@ H.tab({
       'Los <b>cañones submarinos</b> no son propios de los bordes de tipo pacífico: los hay en todos los márgenes (el de Capbreton, en el golfo de Vizcaya, o el del Hudson, en el Atlántico). Los <b>arrecifes de barrera</b> dependen del clima y de la luz, no del tipo de margen: la Gran Barrera de Australia está en un margen pasivo.',
       'En los bordes activos hay dos variantes: con <b>arco insular</b> y cuenca marginal (Japón, las Marianas) y de <b>tipo andino</b>, con la cordillera y los volcanes sobre el propio continente (Chile, Perú).',
       'Los márgenes de tipo atlántico son <b>pasivos</b> porque no coinciden con un límite de placa y apenas tienen terremotos; pero sí se mueven: se hunden lentamente (subsidencia) bajo el peso de los sedimentos.',
-      'Las dorsales forman una cadena de unos <b>65 000 km</b>. Su edad, sus perfiles y la hipsometría de la Tierra están en el tema 7: ' + T8.link7('fondo', 'Tema 7a · El fondo oceánico', 'a') + '.',
-      'En el apartado 1.2.4, el magma que asciende en los puntos calientes no «empuja la corteza» como si fueran «coladas basálticas»: las coladas son la lava ya en superficie. Además, la mayoría de los volcanes no está en puntos calientes, sino en los límites de placa (zonas de subducción y dorsales).',
-      'Los cratones arcaicos tienen más de <b>2500 millones de años</b>, que es el final del Arcaico; el manual da 2000 para todos los cratones.',
+      'Precisión: hoy se suele dar a las dorsales una longitud de unos <b>65 000 km</b>.',
+      'En el apartado 1.2.4, el magma que asciende en los puntos calientes no va «empujando a la corteza» como si fueran «coladas basálticas»: las coladas son la lava ya en superficie. Además, la mayoría de los volcanes no está en puntos calientes, sino en los límites de placa (zonas de subducción y dorsales).',
+      'Precisión: los núcleos arcaicos de los cratones tienen más de <b>2500 millones de años</b>, el final del Arcaico; muchos cratones incluyen además rocas del Proterozoico inferior.',
     ]));
+    el.append(H.html(`<p class="small">La edad del fondo oceánico, los perfiles de las dorsales y la hipsometría de la Tierra están en el tema 7: ${T8.link7('fondo', 'Tema 7a · El fondo oceánico', 'a')}.</p>`));
 
     /* ---------- 1. perfil ideal de una cuenca oceánica (fig. 8.2) ---------- */
     const PARTS = [
@@ -90,7 +91,7 @@ H.tab({
       });
       c2.append(H.h('p', { class: 'sub' }, 'Perfiles extraídos del modelo de relieve ETOPO de la NOAA. Exageración vertical muy grande.'), sg, H.h('div', { class: 'viz framed', style: { marginTop: '6px' } }, cvP), inf);
     }
-    el.append(c2);
+    if (PR) el.append(c2);
 
     /* ---------- 3. mapa de unidades de los continentes ---------- */
     const CL = {
@@ -131,14 +132,14 @@ H.tab({
       H.h('p', { class: 'sub' }, 'Las provincias geológicas de los continentes, agrupadas según las unidades del manual. Elige una unidad para destacarla; pasa el puntero por el mapa para ver el nombre de cada provincia.'),
       segM, H.h('div', { class: 'viz framed', style: { marginTop: '6px' } }, cvM), inf3,
       H.html(`<details><summary>Superficie de cada unidad (tabla)</summary><div style="overflow-x:auto"><table class="t"><thead><tr><th>Unidad</th><th style="text-align:right">Millones de km²</th><th style="text-align:right">Proporción</th></tr></thead><tbody>${rows}</tbody></table></div><p class="hint">Calculado sobre los polígonos simplificados del mapa; incluye la parte sumergida de los continentes. Valores aproximados.</p></details>`),
-      H.html('<p class="hint">Datos: D. Hasterok y otros (2022), «New maps of global geologic provinces and tectonic plates», <i>Earth-Science Reviews</i> 231, 104069 (CC BY 4.0). Agrupación propia en las unidades del manual.</p>')));
+      H.html('<p class="hint">Datos: D. Hasterok y otros (2022), «New maps of global geological provinces and tectonic plates», <i>Earth-Science Reviews</i> 231, 104069 (CC BY 4.0). Agrupación propia en las unidades del manual.</p>')));
     pick('todas');
 
-    el.append(H.html(`<div class="card"><h3>En la península Ibérica</h3><p>Las tres unidades del continente están representadas: el <b>Macizo Ibérico</b>, en el oeste, es un orógeno antiguo (varisco) arrasado y en parte cubierto, que hace de zócalo; las <b>cuencas sedimentarias</b> del Duero, el Tajo, el Ebro y el Guadalquivir son las plataformas y cuencas con relieves horizontales y cuestas; y los <b>orógenos alpinos</b> (Pirineos, Cordillera Cantábrica oriental, Ibérica, Béticas y los montes vascos) tienen los relieves plegados. El volcanismo aparece en Canarias, Olot, Campo de Calatrava, Cabo de Gata y Murcia.</p></div>`));
+    el.append(H.html(`<div class="card"><h3>En la península Ibérica</h3><p>En la Península no hay escudos. El <b>Macizo Ibérico</b>, en el oeste, es un orógeno antiguo (varisco) arrasado que hace de zócalo; sobre él se rellenaron las <b>cuencas cenozoicas</b> del Duero y del Tajo, con relieves horizontales y cuestas. El Ebro y el Guadalquivir son <b>cuencas de antepaís</b> de los orógenos alpinos (Pirineos, Cordillera Ibérica, Béticas y montes vascos), que tienen los relieves plegados. El volcanismo aparece en Canarias, la Garrotxa (Olot), el Campo de Calatrava, Cabo de Gata y Murcia.</p><p class="hint">El mapa mundial, a su escala, incluye en el Macizo Ibérico las cuencas de la Meseta.</p></div>`));
     el.append(H.selfCheck([
-      { q: '¿Qué parte del fondo marino es estructuralmente continental?', opts: ['La plataforma y el talud continentales', 'La llanura abisal y las colinas submarinas', 'Las dorsales oceánicas', 'Las fosas oceánicas'], a: 0, ex: ' Son la prolongación sumergida del continente.' },
+      { q: '¿Qué parte del fondo marino es estructuralmente continental?', opts: ['La plataforma y el talud continentales', 'La llanura abisal y las colinas submarinas', 'Las dorsales oceánicas y su valle central', 'Las fosas y los arcos de islas volcánicas'], a: 0, ex: ' Son la prolongación sumergida del continente.' },
       { q: 'Un escudo es…', opts: ['Un área de zócalo precámbrico que aflora en superficie', 'Un cratón cubierto por sedimentos horizontales', 'Una cordillera plegada en la orogenia alpina', 'Un volcán de pendientes suaves'], a: 0, ex: ' Si el zócalo está cubierto por sedimentos horizontales, es una plataforma.' },
-      { q: 'Las fosas oceánicas se encuentran…', opts: ['En los bordes activos, junto a las zonas de subducción', 'En el centro de las dorsales, en su valle central', 'Al pie del talud de los márgenes pasivos', 'En medio de las llanuras abisales más antiguas'], a: 0, ex: ' Allí se alcanzan las mayores profundidades.' },
+      { q: 'Las fosas oceánicas se encuentran…', opts: ['En los bordes activos, junto a las zonas de subducción', 'En el centro de las dorsales, en su valle central de rift', 'Al pie del talud de los márgenes pasivos', 'En medio de las llanuras abisales más antiguas'], a: 0, ex: ' Allí se alcanzan las mayores profundidades.' },
       { q: 'Un guyot es…', opts: ['Un monte submarino volcánico de cima plana', 'Un cañón que corta el talud continental', 'El valle central de una dorsal', 'Un arrecife de coral alrededor de una isla'], a: 0, ex: ' La cima se arrasó cuando estaba en superficie y después se hundió.' },
       { q: 'El Macizo Ibérico es…', opts: ['Un orógeno antiguo (varisco) arrasado', 'Un orógeno alpino todavía activo', 'Un escudo precámbrico sin cobertera', 'Una gran provincia magmática basáltica'], a: 0, ex: ' Plegado hace unos 300 millones de años; sus relieves son apalachenses y fallados.' },
     ]));

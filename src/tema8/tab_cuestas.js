@@ -7,9 +7,9 @@ H.tab({
       'Manual: apartado 2.2<br>Figs. 8.8 a 8.10<br>Ilustraciones propias'));
     el.append(H.fix('las cuestas', [
       'Los límites de buzamiento (cuesta de 2° a 20°, cresta monoclinal de más de 20° y barra o hog-back cerca de 90°) son los del manual. Otros autores llaman <i>hog-back</i> a cualquier cresta de buzamiento fuerte, desde unos 30°-45°, y reservan «barra» para las capas casi verticales.',
-      'El dorso o reverso de la cuesta solo coincide con la superficie de la capa dura (superficie estructural) si la erosión no la ha rebajado. En las cuestas de bajo buzamiento, el dorso puede ser casi una superficie de erosión que corta la capa en bisel.',
     ]));
 
+    el.append(H.html(`<p class="small">El dorso o reverso de la cuesta solo coincide con la superficie de la capa dura (superficie estructural) si la erosión no la ha rebajado. En las cuestas de bajo buzamiento, el dorso puede ser casi una superficie de erosión que corta la capa en bisel.</p>`));
     /* ---------- 1. perfil de una cuesta según el buzamiento ---------- */
     const c1 = H.h('div', { class: 'card' });
     const cv1 = H.h('canvas', { role: 'img', 'aria-label': 'Perfil de un relieve monoclinal' });
@@ -23,7 +23,7 @@ H.tab({
     const prof = H.autoCanvas(cv1, (w) => Math.min(360, Math.max(220, w * 0.42)), (ctx, w, h) => {
       ctx.clearRect(0, 0, w, h);
       const d = H.clamp(S.dip, 0, 90), dr = Math.max(0.5, Math.min(89.3, d)) * Math.PI / 180, tn = Math.tan(dr), sn = Math.sin(dr), cs = Math.cos(dr);
-      const P0 = 13, TH = 3.2, floor = 8, Zcap = 34, tal = 0.62, ZB = 0, ZT = 46;
+      const P0 = 13, TH = 3.2, floor = 8, Zcap = 34, tal = 0.36, ZB = 0, ZT = 46;
       /* anchura del corte según el buzamiento, para que quepa una cuesta entera (con exageración vertical) */
       const XW = Math.max((ZT - ZB) * (w - 16) / (h - 26), d < 2 ? 100 : H.clamp(1.15 * (Zcap - floor) / tn + 45, 70, 300)), ve = XW / 100 * (w - 16) / (h - 26) * (ZT - ZB) / 100 * 100 / 46 * 0.46;
       const X = (x) => 8 + x / XW * (w - 16), Y = (z) => h - 10 - (z - ZB) / (ZT - ZB) * (h - 26);
@@ -165,7 +165,7 @@ H.tab({
     el.append(T8.realCard(['loras', 'sepulveda'], 'Cuestas reales'));
     el.append(H.selfCheck([
       { q: 'Una cuesta es una forma…', opts: ['Disimétrica, con frente abrupto y dorso suave', 'Simétrica, con dos vertientes iguales', 'Plana, limitada por cornisas por todos los lados', 'Hundida entre dos fallas paralelas'], a: 0, ex: ' El dorso sigue la capa dura inclinada; el frente la corta.' },
-      { q: 'Según el manual, con estratos que buzan 35° se forma…', opts: ['Una cresta monoclinal', 'Una cuesta de dorso suave', 'Una barra u hog-back', 'Una mesa o muela'], a: 0, ex: ' Cuesta, de 2° a 20°; cresta, por encima de 20°; barra, cerca de la vertical.' },
+      { q: 'Según el manual, con estratos que buzan 25° se forma…', opts: ['Una cresta monoclinal', 'Una cuesta de dorso suave', 'Una barra u hog-back', 'Una mesa o muela'], a: 0, ex: ' Cuesta, de 2° a 20°; cresta, por encima de 20°; barra, cerca de la vertical.' },
       { q: 'Un río que corre paralelo al frente de una cuesta, sobre la roca blanda, es…', opts: ['Ortoclinal o subsecuente', 'Cataclinal o consecuente', 'Anaclinal u obsecuente', 'Antecedente'], a: 0, ex: ' Los consecuentes siguen el buzamiento; los obsecuentes bajan por el frente.' },
       { q: '¿Hacia dónde se desplaza una cuesta al retroceder su frente?', opts: ['En el sentido del buzamiento', 'En sentido contrario al buzamiento', 'No se desplaza: solo pierde altura', 'Hacia el río principal'], a: 0, ex: ' La cornisa se desploma y el frente avanza sobre el dorso, que baja.' },
       { q: 'La red de drenaje característica de un relieve en cuestas es…', opts: ['En enrejado', 'Dendrítica', 'Radial', 'Centrípeta'], a: 0, ex: ' Ríos consecuentes y subsecuentes que se cortan casi en ángulo recto.' },

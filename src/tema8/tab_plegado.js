@@ -6,11 +6,11 @@ H.tab({
       'Los pliegues son la estructura de los orógenos, pero el relieve que vemos depende de cuánto los haya trabajado la erosión. Al principio el relieve copia la estructura (<b>conforme</b>); la erosión abre después ruces, cluses y combes (<b>derivado</b>) y, con tiempo, puede dar la vuelta al relieve: los sinclinales quedan arriba y los anticlinales abajo (<b>invertido</b>).',
       'Manual: apartado 3.1<br>Figs. 8.11 a 8.18<br>Ilustraciones propias'));
     el.append(H.fix('los relieves plegados', [
-      'El manual afirma que la red discordante por <b>antecedencia</b> «es muy poco frecuente». Hoy se reconoce que es habitual en las cordilleras activas: ríos como el Arun o el Indo cortan el Himalaya porque ya corrían allí antes de que se levantara, y se encajan al mismo ritmo que el relieve sube. La <b>sobreimposición</b> sigue siendo la explicación más frecuente en los macizos antiguos.',
-      'La geometría de los pliegues (plano axial, flancos, clasificaciones) está en el tema 7, con un simulador: ' + T8.link7('pliegues', 'Tema 7b · Pliegues') + '. Aquí se estudia el relieve que producen.',
+      'El manual afirma que la red discordante por <b>antecedencia</b> «es muy poco frecuente». Hoy se considera frecuente en las cordilleras activas: se ha propuesto, por ejemplo, para el Arun, que corta el Himalaya porque ya corría allí antes de que se levantara (aunque cada caso se discute), y se encajan al mismo ritmo que el relieve sube. La <b>sobreimposición</b> sigue siendo la explicación más frecuente en los macizos antiguos.',
       'En el estilo alpino, el manual habla de pliegues «oblicuos, plegados o acostados»: se refiere a pliegues inclinados, tumbados y acostados, a los que se suman los cabalgamientos y los mantos de corrimiento.',
     ]));
 
+    el.append(H.html(`<p class="small">La geometría de los pliegues (plano axial, flancos, clasificaciones) está en el tema 7, con un simulador: ${T8.link7('pliegues', 'Tema 7b · Pliegues')}. Aquí se estudia el relieve que producen.</p>`));
     /* ---------- 1. modelo: un tren de pliegues erosionado ---------- */
     const card = H.h('div', { class: 'card' });
     const cv = H.h('canvas', { role: 'img', 'aria-label': 'Bloque diagrama de un relieve plegado' });
@@ -122,7 +122,7 @@ H.tab({
       cv3.setAttribute('aria-label', 'Corte de un manto de corrimiento. ' + info3.textContent);
     });
     c3.append(H.h('h3', {}, 'Estilo alpino: ventanas tectónicas y klippes (fig. 8.18)'),
-      H.h('p', { class: 'sub' }, 'Un manto de corrimiento (calizas) ha cabalgado sobre el autóctono (pizarras) y después se ha plegado. Al erosionarse, en los abombamientos se abren ventanas tectónicas y en las depresiones quedan retazos aislados del manto, los klippes. Es el caso del manto del Esla (León), sobre el autóctono de Valdoré.'),
+      H.h('p', { class: 'sub' }, 'Un manto de corrimiento (calizas) ha cabalgado sobre el autóctono (pizarras) y después se ha plegado. Al erosionarse, en los abombamientos se abren ventanas tectónicas y en las depresiones quedan retazos aislados del manto, los klippes. Es el caso del manto del Esla (León), sobre el autóctono de Valdoré; ese manto es varisco: «estilo alpino» describe el estilo tectónico, no la edad.'),
       s3, H.h('div', { class: 'viz framed', style: { marginTop: '6px' } }, cv3), info3);
     el.append(c3);
 
@@ -172,9 +172,9 @@ H.tab({
     el.append(H.selfCheck([
       { q: 'En un relieve conforme, el anticlinal forma…', opts: ['Un mont', 'Un val', 'Una combe', 'Un sinclinal colgado'], a: 0, ex: ' Y el sinclinal, un val: topografía y estructura coinciden.' },
       { q: '¿Por qué la erosión ataca antes la charnela de los anticlinales?', opts: ['Porque es la parte más alta y la más fisurada', 'Porque allí la roca es siempre más blanda', 'Porque los sinclinales están cubiertos de agua', 'Porque allí no llueve'], a: 0, ex: ' Es la zona de máxima flexión de las capas: se agrieta más.' },
-      { q: 'Una combe es…', opts: ['Un valle abierto en la charnela de un anticlinal', 'Un valle que coincide con un sinclinal', 'Un estrecho que corta un anticlinal de lado a lado', 'Un retazo aislado de un manto de corrimiento'], a: 0, ex: ' El valle transversal es la cluse; el retazo de manto, el klippe.' },
-      { q: 'En un relieve invertido…', opts: ['Los sinclinales quedan más altos que los anticlinales', 'Los anticlinales forman los relieves más altos', 'Los pliegues están tumbados o acostados', 'Los pliegues han desaparecido por las fallas'], a: 0, ex: ' La forma típica es el sinclinal colgado.' },
-      { q: 'Un río sobreimpuesto es el que…', opts: ['Se instaló sobre una cobertera que ocultaba la estructura', 'Ya corría allí antes de formarse el pliegue', 'Corre por el eje de un sinclinal colgado', 'Nace en la charnela de un anticlinal y baja por él'], a: 0, ex: ' El que ya corría antes del pliegue es antecedente.' },
+      { q: 'Una combe es…', opts: ['Un valle abierto en la charnela de un anticlinal', 'Un valle que coincide con un sinclinal', 'Un valle estrecho que corta un anticlinal de lado a lado', 'Un retazo aislado de un manto de corrimiento'], a: 0, ex: ' El valle transversal es la cluse; el retazo de manto, el klippe.' },
+      { q: 'En un relieve invertido…', opts: ['Los sinclinales quedan más altos', 'Los anticlinales quedan más altos', 'Los pliegues están tumbados o acostados', 'Las fallas han borrado los pliegues'], a: 0, ex: ' La forma típica es el sinclinal colgado.' },
+      { q: 'Un río sobreimpuesto es el que…', opts: ['Se instaló sobre una cobertera que ocultaba los pliegues', 'Ya corría allí antes de que se formaran los pliegues', 'Corre a lo largo del eje de un sinclinal colgado', 'Nace en la charnela de un anticlinal y baja por su flanco'], a: 0, ex: ' El que ya corría antes del pliegue es antecedente.' },
       { q: 'Por una ventana tectónica se ve…', opts: ['El autóctono, bajo el manto de corrimiento', 'Un retazo del manto aislado por la erosión', 'El núcleo de un sinclinal', 'El plano de una falla normal'], a: 0, ex: ' El retazo aislado del manto es el klippe.' },
     ]));
   },

@@ -3,14 +3,14 @@ H.tab({
   id: 'fallado', nav: 'Fallado', title: 'Los relieves fallados',
   init(el) {
     el.append(H.intro('Orógenos · 3.3', 'Los relieves fallados',
-      'Cuando las rocas son rígidas, responden a los esfuerzos rompiéndose. La forma básica del relieve fallado es el <b>escarpe de falla</b>, el desnivel entre dos bloques. Según lo que haya hecho la tectónica y lo que haya hecho la erosión diferencial, el escarpe es <b>original</b>, <b>de línea de falla</b> (derivado) o <b>compuesto</b>.',
+      'Cuando las rocas son rígidas, responden a los esfuerzos rompiéndose. La forma básica del relieve fallado es el <b>escarpe de falla</b>, el desnivel entre dos bloques. Según el papel de la tectónica y el de la erosión diferencial, el escarpe es <b>original</b>, <b>de línea de falla</b> (derivado) o <b>compuesto</b>.',
       'Manual: apartado 3.3<br>Figs. 8.20 a 8.26<br>Ilustraciones propias'));
     el.append(H.fix('los relieves fallados', [
-      'El manual llama <i>rift valley</i> a una trinchera de las fallas de desgarre. No es así: un <b>rift</b> es una fosa de extensión limitada por fallas normales, como el Rift de África oriental o la fosa del Rin. Las fallas de desgarre forman valles lineales (la falla de San Andrés) y, en sus curvas, cuencas de tracción (<i>pull-apart</i>), como el mar Muerto.',
+      'El manual llama <i>rift valley</i> a una trinchera de las fallas de desgarre. No es así: un <b>rift</b> es una fosa de extensión limitada por fallas normales, como el Rift de África oriental o la fosa del Rin. Las fallas de desgarre forman valles lineales (la falla de San Andrés) y, en sus curvas o relevos de extensión, cuencas de tracción (<i>pull-apart</i>), como el mar Muerto.',
       'En la red concordante, el texto dice que el río corre «paralelo a los dos escarpes que delimitan este valle y que conforman el horst». Los escarpes que limitan el valle son los de la <b>fosa</b> (graben); los horsts quedan a los lados.',
       'En la figura 8.23a, «Côte d’Borgoña» es la <b>Côte-d’Or</b>, en Borgoña (Francia).',
-      'La geometría de las fallas (normales, inversas, de desgarre, salto, horst y graben) está en el tema 7: ' + T8.link7('fallas', 'Tema 7b · Fallas') + '.',
     ]));
+    el.append(H.html(`<p class="small">La geometría de las fallas (normales, inversas, de desgarre, salto, horst y graben) está en el tema 7: ${T8.link7('fallas', 'Tema 7b · Fallas')}.</p>`));
 
     /* ---------- 1. simulador de escarpes ---------- */
     const NC = 240, DX = 0.5, XF = (z) => 60 - (z - 50) * 0.3; // traza del plano de falla (buza hacia la derecha)
@@ -134,7 +134,7 @@ H.tab({
       if (S2.f > 3 && S2.f <= 12) { const x = 6200, j = Math.round(NY * 0.25), i = Math.round(x / LX * NX) - 2; const [px, py] = P(M.X(i), M.Y(j), F.z[j * NX + i]); T8.tag(ctx, px + 40, py + 30, 'Facetas triangulares', { line: [px, py], size: 10 }); }
     }, 0.5);
     el.append(H.h('div', { class: 'card' }, H.h('h3', {}, 'Estilo germánico: horsts, fosas y facetas (figs. 8.21, 8.22e y 8.25)'),
-      H.h('p', { class: 'sub' }, 'Un zócalo cristalino roto por fallas normales paralelas. Es el estilo propio de los macizos antiguos, como el Sistema Central (Gredos y Guadarrama son horsts; el valle del Tiétar, una fosa). El agua desagua por el borde delantero.'),
+      H.h('p', { class: 'sub' }, 'Un zócalo cristalino roto por fallas normales paralelas: es el estilo de los macizos antiguos rotos en bloques, como la fosa del Rin entre los Vosgos y la Selva Negra. En el Sistema Central los bloques se levantaron por fallas inversas, en la compresión alpina, pero la morfología de horsts (Gredos, Guadarrama) y fosas (Tiétar) es la misma. Los ríos desaguan por el borde delantero.'),
       H.h('div', { class: 'grid2 even' }, t2, H.h('div', { style: { paddingTop: '14px' } }, chk2)),
       H.h('div', { class: 'viz framed', style: { marginTop: '6px' } }, cv2), T8.legend(['zocalo']), d2,
       H.html(`<p class="hint">Modelo simplificado. Exageración vertical × 2,4. El tema 7 tiene el horst y la fosa en corte: ${T8.link7('fallas', 'Tema 7b · Fallas')}.</p>`)));
@@ -152,9 +152,9 @@ H.tab({
     el.append(H.selfCheck([
       { q: 'En un escarpe de falla original…', opts: ['El desnivel topográfico es igual al salto de falla', 'El escarpe mira siempre hacia el bloque levantado', 'La falla ha estado fosilizada por sedimentos', 'El desnivel es siempre mayor que el salto'], a: 0, ex: ' Y la ladera coincide con el plano de falla.' },
       { q: 'Un escarpe de línea de falla invertido mira hacia…', opts: ['El bloque levantado, porque allí la roca es más blanda', 'El bloque hundido, porque allí la roca es más dura', 'El bloque hundido, como el plano de la propia falla', 'La dirección en que corren los ríos principales'], a: 0, ex: ' Es una inversión del relieve por erosión diferencial.' },
-      { q: '¿Qué diferencia un escarpe revelado de uno exhumado?', opts: ['En el revelado los sedimentos se depositaron mientras la falla se movía', 'El revelado está en rocas duras y el exhumado en rocas blandas', 'El exhumado es siempre más alto que el salto', 'Solo el revelado tiene facetas triangulares'], a: 0, ex: ' En el exhumado, la cobertera fosilizó un escarpe que ya existía.' },
-      { q: 'Las facetas triangulares se forman…', opts: ['Por barrancos perpendiculares al escarpe que bajan al labio hundido', 'Por la intersección de dos fallas de desgarre', 'Por el plegamiento de las capas del labio levantado', 'Por la meteorización química de los granitos del escarpe'], a: 0, ex: ' Separan los tramos de escarpe que quedan entre barranco y barranco.' },
-      { q: 'Un rift, como el de África oriental, es…', opts: ['Una fosa de extensión limitada por fallas normales', 'Una trinchera de una falla de desgarre', 'Un pliegue tumbado erosionado por los ríos', 'Un cabalgamiento con ventanas tectónicas'], a: 0, ex: ' El manual lo atribuye a las fallas de desgarre; es una de sus erratas.' },
+      { q: '¿Qué diferencia un escarpe revelado de uno exhumado?', opts: ['En el revelado, la cobertera se depositó mientras la falla se movía', 'En el revelado, la falla está en rocas duras y en el exhumado, en blandas', 'En el exhumado, el escarpe es siempre más alto que el salto de falla', 'Solo el revelado tiene facetas triangulares'], a: 0, ex: ' En el exhumado, la cobertera fosilizó un escarpe que ya existía.' },
+      { q: 'Las facetas triangulares se forman…', opts: ['Por barrancos perpendiculares al escarpe que bajan al labio hundido', 'Por la intersección de dos fallas de desgarre que se cortan en ángulo', 'Por el plegamiento de las capas del labio levantado', 'Por la meteorización química de los granitos del escarpe'], a: 0, ex: ' Separan los tramos de escarpe que quedan entre barranco y barranco.' },
+      { q: 'Un rift, como el de África oriental, es…', opts: ['Una fosa de extensión limitada por fallas normales', 'Una trinchera de una falla de desgarre', 'Un pliegue tumbado erosionado por los ríos', 'Un cabalgamiento con ventanas tectónicas'], a: 0, ex: ' El manual lo atribuye a las fallas de desgarre; es un error: el rift es extensional.' },
     ]));
   },
 });

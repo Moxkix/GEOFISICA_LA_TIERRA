@@ -23,6 +23,8 @@ const T8 = (() => {
     ceniza: { n: 'Cenizas y lapilli', c: [150, 104, 96], K: 0.05, Kd: 340, Sc: 0.62, p: 'conglomerado', hard: false },
     aluvion: { n: 'Aluviones y sedimentos recientes', c: [232, 214, 176], K: 0.045, Kd: 320, Sc: 0.45, p: 'arenisca', hard: false },
   };
+  /* números según la RAE: sin separador hasta cuatro cifras; espacio fino a partir de cinco */
+  H.f = (x, d = 0) => { const v = Number(x); if (!isFinite(v)) return '—'; const s = Math.abs(v).toFixed(d).split('.'); const ent = s[0].length > 4 ? s[0].replace(/\B(?=(\d{3})+(?!\d))/g, '\u202f') : s[0]; return (v < 0 && +s.join('.') ? '−' : '') + ent + (s[1] ? ',' + s[1] : ''); };
   T.hexA = (hx, a = 1) => `rgba(${parseInt(hx.slice(1, 3), 16)},${parseInt(hx.slice(3, 5), 16)},${parseInt(hx.slice(5, 7), 16)},${a})`;
   T.css = (c, a = 1) => `rgba(${c.map(Math.round).join(',')},${a})`;
   T.lithLabel = (k) => `${T.LITH[k].n} · ${T.LITH[k].hard ? 'dura' : 'blanda'}`;
@@ -251,32 +253,33 @@ const T8 = (() => {
   T.SITES = [
     ['Cerro testigo de Hita (Guadalajara)', 40.822, -3.050, 'hor', 'Cerro testigo coronado por las calizas del páramo, aislado por la erosión delante del frente de la Alcarria (fig. 8.7b del manual).', 'hita'],
     ['La Alcarria (Brihuega, Guadalajara)', 40.73, -2.87, 'hor', 'Páramos de caliza del Mioceno separados por valles en cornisa: cornisa de caliza arriba y talud de margas y yesos abajo.', 'alcarria'],
-    ['Páramos del Duero (Valladolid)', 41.70, -4.55, 'hor', 'Páramos de Torozos y Cerrato: plataformas de caliza «de los páramos» sobre margas, con cuestas en sus bordes.', null],
+    ['Páramos del Duero (Valladolid y Palencia)', 41.70, -4.55, 'hor', 'Páramos de Torozos y Cerrato: plataformas de caliza «de los páramos» sobre margas, con cuestas en sus bordes.', null],
     ['Castildetierra, Bardenas Reales (Navarra)', 42.20, -1.50, 'hor', 'Cerros testigo y antecerros en arcillas y areniscas casi horizontales: la arenisca protege la cima.', 'bardenas'],
     ['Muela de Borja (Zaragoza)', 41.80, -1.62, 'hor', 'Muela: plataforma aislada de calizas del Mioceno que domina el valle del Ebro.', null],
-    ['Las Loras (Burgos y Palencia)', 42.78, -4.17, 'cue', 'Sinclinales colgados de calizas del Cretácico rodeados de cuestas, como Peña Amaya. El manual muestra sus cuestas (fig. 8.9a).', 'loras'],
+    ['Las Loras (Burgos y Palencia)', 42.78, -4.17, 'ple', 'Sinclinales colgados de calizas del Cretácico, como Peña Amaya, rodeados de cuestas: un relieve plegado invertido. El manual muestra sus cuestas (fig. 8.9a).', 'loras'],
     ['Cuestas de Sepúlveda (Segovia)', 41.30, -3.75, 'cue', 'Calizas del Cretácico inclinadas en el borde norte del Sistema Central, con hoces como la del Duratón.', 'sepulveda'],
     ['Montes Obarenes (Burgos)', 42.68, -3.20, 'cue', 'Crestas de calizas muy inclinadas, casi verticales, en el frente de la sierra.', null],
+    ['Sierra Salvada (Álava y Burgos)', 43.02, -3.07, 'cue', 'Frente de cuesta de calizas del Cretácico: una cornisa de varios cientos de metros sobre el valle de Ayala y la depresión de Orduña.', null],
     ['Desfiladero de Pancorbo (Burgos)', 42.63, -3.11, 'ple', 'Cluse: el río Oroncillo y las vías de comunicación atraviesan las crestas calizas de los Obarenes.', 'pancorbo'],
     ['Hoces de Lumbier y Arbayún (Navarra)', 42.64, -1.28, 'ple', 'Cluses: los ríos Irati y Salazar cortan en estrechos cañones la sierra de Leire.', 'lumbier'],
     ['Sinclinal colgado de San Donato (Navarra)', 42.88, -1.97, 'ple', 'Relieve invertido sobre el corredor de la Barranca (Huarte-Araquil), citado por el manual.', 'sandonato'],
-    ['Peña Oroel (Huesca)', 42.52, -0.52, 'ple', 'Sinclinal colgado de conglomerados sobre la Canal de Berdún (campo de Jaca), citado por el manual.', 'oroel'],
+    ['Peña Oroel (Huesca)', 42.52, -0.52, 'ple', 'Sinclinal colgado de conglomerados sobre la depresión de Jaca, citado por el manual.', 'oroel'],
     ['Sinclinal colgado de Alhama de Aragón (Zaragoza)', 41.29, -1.89, 'ple', 'El sinclinal en calizas de la fig. 8.16 del manual, a mayor altura que los valles abiertos en los anticlinales.', 'alhama'],
     ['Sierras de Urbasa y Andía (Navarra)', 42.83, -2.10, 'ple', 'Gran sinclinal colgado: una plataforma de calizas a unos 1000 m limitada por escarpes de más de 400 m.', 'urbasa'],
     ['Sierra de Cantabria (Álava y La Rioja)', 42.60, -2.62, 'ple', 'Frente de un cabalgamiento: las calizas del Cretácico montan sobre el Terciario del valle del Ebro. Escarpe de frente de corrimiento.', 'cantabria'],
     ['Manto del Esla (León)', 42.80, -5.03, 'ple', 'Manto de corrimiento varisco de la fig. 8.18: el autóctono de Valdoré bajo el manto, con ventanas y klippes.', 'esla'],
     ['Sierras de las Villuercas (Cáceres)', 39.47, -5.38, 'apa', 'Relieve apalachense clásico: crestas de cuarcita armoricana del Ordovícico de igual altura y surcos de pizarras.', 'villuercas'],
     ['Montes de Toledo (Toledo y Ciudad Real)', 39.45, -4.20, 'apa', 'Crestas de cuarcita sobre una superficie de erosión levantada, entre surcos y rañas.', null],
-    ['Sierra de la Capelada y Ancares (Lugo y Asturias)', 43.00, -6.85, 'apa', 'El manual sitúa también relieves apalachenses entre Asturias y Galicia, en cuarcitas y pizarras paleozoicas.', null],
-    ['Sierra de Gredos y valle del Tiétar (Ávila)', 40.25, -5.15, 'fal', 'Horst del Sistema Central: un escarpe de falla de más de 1500 m sobre la fosa del Tiétar (estilo germánico).', 'gredos'],
-    ['Sierra de la Tercia y falla de Alhama de Murcia', 37.73, -1.55, 'fal', 'Falla activa: facetas triangulares en el frente de la sierra sobre la depresión del Guadalentín.', 'alhamamurcia'],
+    ['Sierra do Courel (Lugo)', 42.60, -7.15, 'apa', 'Relieve apalachense clásico del noroeste: crestas de cuarcita y valles en pizarras paleozoicas, plegadas en la orogenia varisca.', null],
+    ['Sierra de Gredos y valle del Tiétar (Ávila)', 40.25, -5.15, 'fal', 'Bloque levantado del Sistema Central: un escarpe de falla de más de 1500 m sobre la fosa del Tiétar. Los bloques se levantaron por fallas inversas en la compresión alpina, pero su morfología es la de horsts y fosas.', 'gredos'],
+    ['Sierra de la Tercia y falla de Alhama de Murcia (Murcia)', 37.73, -1.55, 'fal', 'Falla activa: facetas triangulares en el frente de la sierra sobre la depresión del Guadalentín.', 'alhamamurcia'],
     ['Fosa del Vallès-Penedès (Barcelona)', 41.50, 1.95, 'fal', 'Fosa tectónica (graben) del Neógeno entre las cordilleras Litoral y Prelitoral.', null],
-    ['Diapiro de Añana (Álava)', 42.80, -2.98, 'fal', 'Diapiro de sal: depresión central, porque la sal y las arcillas se erosionan antes que la cobertera que atraviesan.', 'anana'],
+    ['Diapiro de Añana (Álava)', 42.80, -2.98, 'ple', 'Diapiro de sal, una estructura de los orógenos que perfora los pliegues: depresión central, porque la sal y las arcillas se erosionan antes que la cobertera que atraviesan.', 'anana'],
     ['Teide y caldera de Las Cañadas (Tenerife)', 28.27, -16.64, 'vol', 'Estratovolcán de 3715 m dentro de una caldera de unos 16 × 9 km; coladas de basaltos y fonolitas.', 'teide'],
     ['Caldera de Taburiente (La Palma)', 28.72, -17.88, 'vol', 'Gran depresión de unos 8 km de diámetro abierta por la erosión y los deslizamientos en un volcán en escudo.', 'taburiente'],
     ['Tajogaite (La Palma)', 28.61, -17.87, 'vol', 'Cono de la erupción de 2021, de tipo estromboliano: 85 días de actividad y coladas que llegaron al mar.', 'tajogaite'],
     ['Roque Cano y Roque de Agando (La Gomera)', 28.20, -17.24, 'vol', 'Necks: rellenos de lava de antiguas chimeneas que la erosión ha dejado en resalte. En la costa norte, Los Órganos (disyunción columnar).', 'rocacano'],
-    ['Zona volcánica de la Garrotxa (Girona)', 42.16, 2.52, 'vol', 'Conos estrombolianos (Croscat, Santa Margarida) y coladas basálticas encajadas en los valles del Fluvià.', 'garrotxa'],
+    ['Zona volcánica de la Garrotxa (Girona)', 42.16, 2.52, 'vol', 'Conos estrombolianos (Croscat) y freatomagmáticos (cráter de Santa Margarida) y coladas basálticas encajadas en los valles del Fluvià.', 'garrotxa'],
     ['Campo de Calatrava (Ciudad Real)', 38.86, -3.87, 'vol', 'Cientos de pequeños conos y maares; algunas coladas han quedado colgadas sobre los valles (inversión del relieve).', 'calatrava'],
     ['Cabo de Gata (Almería)', 36.80, -2.10, 'vol', 'Volcanes andesíticos y dacíticos del Mioceno, domos y diques erosionados; disyunción columnar en Punta Baja.', 'gata'],
     ['Timanfaya (Lanzarote)', 29.01, -13.75, 'vol', 'Erupción fisural de 1730-1736: decenas de conos alineados sobre fracturas y extensos campos de lava.', null],
@@ -308,7 +311,7 @@ const T8 = (() => {
     const card = H.h('div', { class: 'card' });
     const ok = keys.filter((k) => T.realModel(k, 8));
     card.append(H.h('h3', {}, title));
-    if (!ok.length) { card.append(H.h('p', { class: 'small' }, 'El relieve real de estos lugares (Copernicus DEM) se añadirá en cuanto estén los datos.')); return card; }
+    if (!ok.length) return document.createDocumentFragment(); // sin datos de relieve, no se muestra
     const S = { k: ok[0], ve: 1.5 };
     const cv = H.h('canvas', { role: 'img', 'aria-label': 'Bloque diagrama del relieve real' });
     const info = H.h('p', { class: 'small', 'aria-live': 'polite' });
