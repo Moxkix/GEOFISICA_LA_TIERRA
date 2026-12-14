@@ -138,9 +138,9 @@ H.tab({
     el.append(H.selfCheck([
       { q: '¿Qué parte del fondo marino es estructuralmente continental?', opts: ['La plataforma y el talud continentales', 'La llanura abisal y las colinas submarinas', 'Las dorsales oceánicas', 'Las fosas oceánicas'], a: 0, ex: ' Son la prolongación sumergida del continente.' },
       { q: 'Un escudo es…', opts: ['Un área de zócalo precámbrico que aflora en superficie', 'Un cratón cubierto por sedimentos horizontales', 'Una cordillera plegada en la orogenia alpina', 'Un volcán de pendientes suaves'], a: 0, ex: ' Si el zócalo está cubierto por sedimentos horizontales, es una plataforma.' },
-      { q: 'Las fosas oceánicas se encuentran…', opts: ['En los bordes activos, junto a las zonas de subducción', 'En el centro de las dorsales', 'Al pie del talud de los márgenes pasivos', 'En medio de las llanuras abisales'], a: 0, ex: ' Allí se alcanzan las mayores profundidades.' },
+      { q: 'Las fosas oceánicas se encuentran…', opts: ['En los bordes activos, junto a las zonas de subducción', 'En el centro de las dorsales, en su valle central', 'Al pie del talud de los márgenes pasivos', 'En medio de las llanuras abisales más antiguas'], a: 0, ex: ' Allí se alcanzan las mayores profundidades.' },
       { q: 'Un guyot es…', opts: ['Un monte submarino volcánico de cima plana', 'Un cañón que corta el talud continental', 'El valle central de una dorsal', 'Un arrecife de coral alrededor de una isla'], a: 0, ex: ' La cima se arrasó cuando estaba en superficie y después se hundió.' },
-      { q: 'El Macizo Ibérico es…', opts: ['Un orógeno antiguo (varisco) arrasado', 'Un orógeno alpino activo', 'Un escudo precámbrico', 'Una gran provincia magmática'], a: 0, ex: ' Plegado hace unos 300 millones de años; sus relieves son apalachenses y fallados.' },
+      { q: 'El Macizo Ibérico es…', opts: ['Un orógeno antiguo (varisco) arrasado', 'Un orógeno alpino todavía activo', 'Un escudo precámbrico sin cobertera', 'Una gran provincia magmática basáltica'], a: 0, ex: ' Plegado hace unos 300 millones de años; sus relieves son apalachenses y fallados.' },
     ]));
   },
 });

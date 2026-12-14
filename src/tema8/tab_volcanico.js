@@ -90,7 +90,7 @@ H.tab({
     el.append(H.h('div', { class: 'card' }, H.h('h3', {}, 'Construye un volcán (figs. 8.28 a 8.31)'),
       H.h('p', { class: 'sub' }, 'Cuanta más sílice tiene el magma, más viscoso es y más difícil lo tienen los gases para escapar. Mueve los dos controles y mira qué estilo de erupción y qué edificio resultan.'),
       H.h('div', { class: 'grid2 even' }, sSi, sG),
-      H.h('div', { class: 'grid2', style: { gridTemplateColumns: 'minmax(0,1fr) minmax(0,1.6fr)', marginTop: '6px' } }, H.h('div', { class: 'viz framed' }, cvD), H.h('div', { class: 'viz framed' }, cvE)),
+      H.h('style', {}, '.volgrid{display:grid;gap:12px;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);margin-top:6px}@media (max-width:700px){.volgrid{grid-template-columns:1fr}}'), H.h('div', { class: 'volgrid' }, H.h('div', { class: 'viz framed' }, cvD), H.h('div', { class: 'viz framed' }, cvE)),
       dsc, ro,
       H.h('p', { class: 'hint' }, 'Esquema orientativo: en la naturaleza los límites no son netos y un mismo volcán cambia de estilo a lo largo de una erupción. El IEV va de 0 a 8; cada punto multiplica por diez el volumen emitido.')));
     setTimeout(upd, 20);
@@ -229,8 +229,8 @@ H.tab({
       { q: 'Un magma con mucha sílice y muchos gases produce…', opts: ['Erupciones muy explosivas, como las plinianas', 'Coladas fluidas que forman volcanes en escudo', 'Fuentes de lava tranquilas, como en Hawái', 'Lavas almohadilladas bajo el mar'], a: 0, ex: ' La viscosidad impide que los gases escapen hasta que revientan.' },
       { q: '¿Qué edificio forman las erupciones de lava basáltica muy fluida?', opts: ['Un volcán en escudo de pendientes suaves', 'Un domo de lava de laderas muy fuertes', 'Un cono de cenizas de unos 30°', 'Una caldera de hundimiento sin cono'], a: 0, ex: ' Como el Mauna Loa o buena parte de El Hierro.' },
       { q: 'Una caldera se forma sobre todo…', opts: ['Por hundimiento al vaciarse la cámara magmática', 'Por la erosión de los ríos en el cráter', 'Por el choque de un meteorito', 'Por la acumulación de lava en la cima'], a: 0, ex: ' Tiene kilómetros de diámetro, mucho más que un cráter.' },
-      { q: 'Un neck es…', opts: ['La lava solidificada de una chimenea, exhumada por la erosión', 'Una colada que ha quedado colgada sobre un valle', 'Una lámina de magma entre dos capas', 'Un cono secundario en la ladera del volcán'], a: 0, ex: ' Como Roque Cano (La Gomera) o Ship Rock (EE. UU.).' },
-      { q: 'Una colada que hoy forma una mesa por encima de los valles indica…', opts: ['Una inversión del relieve: corría por un valle de rocas blandas', 'Que la colada salió en la cima de una meseta', 'Que la lava era muy viscosa', 'Que el volcán sigue activo'], a: 0, ex: ' La erosión rebajó lo blando y la colada, dura, quedó en alto.' },
+      { q: 'Un neck es…', opts: ['La lava solidificada de una chimenea, exhumada por la erosión', 'Una colada que ha quedado colgada sobre un valle', 'Una lámina de magma entre dos capas', 'Un cono secundario que se abre en la ladera del volcán'], a: 0, ex: ' Como Roque Cano (La Gomera) o Ship Rock (EE. UU.).' },
+      { q: 'Una colada que hoy forma una mesa por encima de los valles indica…', opts: ['Una inversión del relieve: corría por un valle de rocas blandas', 'Que la colada salió en la cima de una meseta ya existente', 'Que la lava era muy viscosa y no pudo correr', 'Que el volcán sigue activo y emite lava nueva'], a: 0, ex: ' La erosión rebajó lo blando y la colada, dura, quedó en alto.' },
     ]));
   },
 });

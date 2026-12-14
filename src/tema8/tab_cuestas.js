@@ -165,7 +165,7 @@ H.tab({
     el.append(T8.realCard(['loras', 'sepulveda'], 'Cuestas reales'));
     el.append(H.selfCheck([
       { q: 'Una cuesta es una forma…', opts: ['Disimétrica, con frente abrupto y dorso suave', 'Simétrica, con dos vertientes iguales', 'Plana, limitada por cornisas por todos los lados', 'Hundida entre dos fallas paralelas'], a: 0, ex: ' El dorso sigue la capa dura inclinada; el frente la corta.' },
-      { q: 'Según el manual, con estratos que buzan 35° se forma…', opts: ['Una cresta monoclinal', 'Una cuesta', 'Una barra u hog-back', 'Una mesa'], a: 0, ex: ' Cuesta, de 2° a 20°; cresta, por encima de 20°; barra, cerca de la vertical.' },
+      { q: 'Según el manual, con estratos que buzan 35° se forma…', opts: ['Una cresta monoclinal', 'Una cuesta de dorso suave', 'Una barra u hog-back', 'Una mesa o muela'], a: 0, ex: ' Cuesta, de 2° a 20°; cresta, por encima de 20°; barra, cerca de la vertical.' },
       { q: 'Un río que corre paralelo al frente de una cuesta, sobre la roca blanda, es…', opts: ['Ortoclinal o subsecuente', 'Cataclinal o consecuente', 'Anaclinal u obsecuente', 'Antecedente'], a: 0, ex: ' Los consecuentes siguen el buzamiento; los obsecuentes bajan por el frente.' },
       { q: '¿Hacia dónde se desplaza una cuesta al retroceder su frente?', opts: ['En el sentido del buzamiento', 'En sentido contrario al buzamiento', 'No se desplaza: solo pierde altura', 'Hacia el río principal'], a: 0, ex: ' La cornisa se desploma y el frente avanza sobre el dorso, que baja.' },
       { q: 'La red de drenaje característica de un relieve en cuestas es…', opts: ['En enrejado', 'Dendrítica', 'Radial', 'Centrípeta'], a: 0, ex: ' Ríos consecuentes y subsecuentes que se cortan casi en ángulo recto.' },
