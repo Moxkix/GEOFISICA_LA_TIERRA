@@ -146,6 +146,15 @@ TEMAS = {
         files=['_config.js', '../tema7a/common7.js', 'common7b.js', 'tab_inicio.js', 'tab_igneas.js', 'tab_sedimentarias.js', 'tab_metamorficas.js', 'tab_tiempo.js',
                'tab_pliegues.js', 'tab_fallas.js', 'tab_identifica.js', 'tab_cuestionario.js'],
     ),
+    'tema8': dict(
+        title='Tema 8 · Los relieves estructurales',
+        desc='Interactivos del Tema 8 de Geografía General I (Geografía Física, UNED): las grandes unidades de la corteza y los relieves estructurales horizontales, en cuestas, plegados, apalachenses, fallados y volcánicos.',
+        header='Tema 8 · Los relieves estructurales',
+        data=[('LAND', 'data/land2.json'), ('MUN', 'data/mun.json'), ('PROV8', 'data/tema8/provincias.json'), ('VOLC8', 'data/tema8/volcanes8.json'),
+              ('PERF8', 'data/tema8/perfiles.json'), ('DEM8', 'data/tema8/dem.json')],
+        files=['_config.js', '../tema7a/common7.js', '../tema7b/common7b.js', 'common8.js', 'tab_inicio.js', 'tab_unidades.js', 'tab_horizontal.js', 'tab_cuestas.js',
+               'tab_plegado.js', 'tab_apalachense.js', 'tab_fallado.js', 'tab_volcanico.js', 'tab_identifica.js', 'tab_cuestionario.js'],
+    ),
 }
 
 for key, t in TEMAS.items():
