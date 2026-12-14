@@ -50,15 +50,21 @@ var SITIOS = [
 ];
 
 var N = 200;           // celdas por lado
-var dem = ee.ImageCollection('COPERNICUS/DEM/GLO30').select('DEM').mosaic();
+var col = ee.ImageCollection('COPERNICUS/DEM/GLO30').select('DEM');
+// El mosaico pierde la proyección nativa (queda a 1°, y el remuestreo salía casi plano):
+// en cada lugar se le devuelve la de la tesela que lo contiene.
 
-// Cada lugar se remuestrea (bilineal) a una rejilla de N × N en grados y se lee entero con
+// Cada lugar se promedia a una rejilla de N × N en grados y se lee entero con
 // sampleRectangle; la tabla lleva una fila por lugar con la matriz de cotas en JSON.
 var filas = ee.FeatureCollection(SITIOS.map(function (s) {
   var lat = s[1], lon = s[2], km = s[3];
   var dLat = km / 111.32, dLon = km / (111.32 * Math.cos(lat * Math.PI / 180));
   var res = [dLon / N, 0, lon - dLon / 2, 0, -dLat / N, lat + dLat / 2];
-  var img = dem.resample('bilinear').reproject({crs: 'EPSG:4326', crsTransform: res}).round().toInt16().rename('z');
+  var pt = ee.Geometry.Point([lon, lat]);
+  var dem = col.filterBounds(pt.buffer(km * 1000)).mosaic()
+    .setDefaultProjection(ee.Image(col.filterBounds(pt).first()).projection());
+  var img = dem.reduceResolution({reducer: ee.Reducer.mean(), maxPixels: 1024})
+    .reproject({crs: 'EPSG:4326', crsTransform: res}).round().toInt16().rename('z');
   // recuadro un poco hacia dentro, para no coger una fila de más por los bordes
   var e = 0.25;
   var rect = ee.Geometry.Rectangle([lon - dLon / 2 + e * dLon / N, lat - dLat / 2 + e * dLat / N,
