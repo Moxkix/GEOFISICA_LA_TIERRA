@@ -295,6 +295,8 @@ const T8 = (() => {
 
   /* ---------- relieve real (Copernicus DEM GLO-30, exportado con gee/tema8_relieves.js) ---------- */
   T.elev = (z, lo, hi) => { const t = H.clamp((z - lo) / Math.max(1, hi - lo), 0, 1); const st = [[0, [94, 140, 84]], [0.25, [160, 180, 110]], [0.5, [214, 198, 140]], [0.75, [184, 142, 104]], [1, [242, 238, 232]]]; let i = 0; while (i < st.length - 2 && st[i + 1][0] < t) i++; const [a, A] = st[i], [b, B] = st[i + 1]; return H.mix(A, B, (t - a) / (b - a)); };
+  /* relieve real: el mar (cota ≤ 1 m en los lugares costeros) en azul */
+  T.elevMar = (z, lo, hi) => (lo <= 1 && z <= 1 ? [86, 134, 178] : T.elev(z, Math.max(lo, 0), hi));
   T.realModel = (key, n = 100) => {
     const d = typeof DEM8 !== 'undefined' && DEM8 && DEM8[key]; if (!d) return null;
     if (!d.z && d.b) { /* 8 bits en base64: z = o + q·s; 255 = sin dato */
@@ -322,10 +324,10 @@ const T8 = (() => {
     const cv = H.h('canvas', { role: 'img', 'aria-label': 'Bloque diagrama del relieve real' });
     const info = H.h('p', { class: 'small', 'aria-live': 'polite' });
     let R = null;
-    const set = () => { R = T.realModel(S.k, 100); const s = T.siteInfo(S.k); info.innerHTML = `<b>${s[0]}.</b> ${s[4]} Bloque de ${H.f(R.d.km)} × ${H.f(R.d.km)} km visto desde el sur; cotas de ${H.f(R.lo)} a ${H.f(R.hi)} m.`; cv.setAttribute('aria-label', `Bloque diagrama del relieve real: ${s[0]}, de ${H.f(R.lo)} a ${H.f(R.hi)} m de altitud`); blk.redraw(); };
+    const set = () => { R = T.realModel(S.k, 100); const s = T.siteInfo(S.k); info.innerHTML = `<b>${s[0]}.</b> ${s[4]} Bloque de ${H.f(R.d.km)} × ${H.f(R.d.km)} km visto desde el sur, con el lugar en el centro; cotas medias de celdas de ${H.f(R.d.km * 10)} m, de ${H.f(R.lo)} a ${H.f(R.hi)} m (las cimas quedan algo más bajas que su cota real).`; cv.setAttribute('aria-label', `Bloque diagrama del relieve real: ${s[0]}, de ${H.f(R.lo)} a ${H.f(R.hi)} m de altitud`); blk.redraw(); };
     const seg = H.seg(ok.map((k) => [k, T.siteInfo(k)[0].replace(/ \(.*\)$/, '')]), S.k, (v) => { S.k = v; set(); });
     const sl = H.slider('Exageración vertical', 1, 4, 0.1, S.ve, (v) => '× ' + H.f(v, 1), (v) => { S.ve = v; blk.redraw(); });
-    const blk = T.block(cv, () => R && { M: R.M, F: R.F, ve: S.ve, zBot: R.lo - (R.hi - R.lo) * 0.25 - 20, faces: false, color: (k, z) => T.elev(z, R.lo, R.hi) }, (ctx, P, w, h) => {
+    const blk = T.block(cv, () => R && { M: R.M, F: R.F, ve: S.ve, zBot: R.lo - (R.hi - R.lo) * 0.25 - 20, faces: false, color: (k, z) => T.elevMar(z, R.lo, R.hi) }, (ctx, P, w, h) => {
       ctx.save(); ctx.fillStyle = '#1c2836'; ctx.font = '10.5px system-ui'; ctx.textAlign = 'left'; ctx.fillText('N ↑ hacia el fondo · Copernicus DEM GLO-30', 8, 14); ctx.restore();
     }, 0.66);
     card.append(H.h('p', { class: 'sub' }, 'Modelo digital de elevaciones Copernicus DEM GLO-30 (resolución original de 30 m). Elige un lugar y cambia la exageración vertical.'), seg, sl,

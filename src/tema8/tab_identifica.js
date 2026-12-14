@@ -62,7 +62,7 @@ H.tab({
     qc.append(H.h('h3', {}, '¿Qué relieve hay aquí?'), H.h('p', { class: 'sub' }, 'Te damos un lugar de España; elige el tipo de relieve estructural que lo caracteriza. Si tenemos su relieve real, lo verás en un bloque diagrama.'), qn, vQ, opts, fb, H.h('div', { class: 'row', style: { justifyContent: 'space-between', marginTop: '8px' } }, sc, nx));
     el.append(qc);
     const st = { s: null, n: 0, ok: 0, done: false }; let bag = []; let R = null;
-    const blkQ = T8.block(cvQ, () => R && { M: R.M, F: R.F, ve: 1.5, zBot: R.lo - (R.hi - R.lo) * 0.15 - 20, rivers: 0, faces: false, color: (k, z) => T8.elev(z, R.lo, R.hi) });
+    const blkQ = T8.block(cvQ, () => R && { M: R.M, F: R.F, ve: 1.5, zBot: R.lo - (R.hi - R.lo) * 0.15 - 20, rivers: 0, faces: false, color: (k, z) => T8.elevMar(z, R.lo, R.hi) });
     const ask = () => {
       if (!bag.length) bag = T8.SITES.slice().sort(() => Math.random() - 0.5); st.s = bag.pop(); st.done = false; fb.className = 'fb'; fb.innerHTML = '';
       qn.textContent = st.s[0].replace(/\s*\(.*\)$/, '') + (st.s[0].match(/\(.*\)$/) ? ' ' + st.s[0].match(/\(.*\)$/)[0] : '');
