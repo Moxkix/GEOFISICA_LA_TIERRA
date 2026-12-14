@@ -23,6 +23,7 @@ const T8 = (() => {
     ceniza: { n: 'Cenizas y lapilli', c: [150, 104, 96], K: 0.05, Kd: 340, Sc: 0.62, p: 'conglomerado', hard: false },
     aluvion: { n: 'Aluviones y sedimentos recientes', c: [232, 214, 176], K: 0.045, Kd: 320, Sc: 0.45, p: 'arenisca', hard: false },
   };
+  T.hexA = (hx, a = 1) => `rgba(${parseInt(hx.slice(1, 3), 16)},${parseInt(hx.slice(3, 5), 16)},${parseInt(hx.slice(5, 7), 16)},${a})`;
   T.css = (c, a = 1) => `rgba(${c.map(Math.round).join(',')},${a})`;
   T.lithLabel = (k) => `${T.LITH[k].n} · ${T.LITH[k].hard ? 'dura' : 'blanda'}`;
 
